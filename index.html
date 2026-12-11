@@ -3,117 +3,100 @@
 <head>
 <meta charset="utf-8">
 <title>Happy Birthday, Sayang</title>
-<meta name="claude:search" content="A blue and white birthday surprise site for Sayang. A PIN lock opens a greeting with confetti, a tappable flower bouquet, a love letter, a photo gallery with polaroid pop-ups, a memory timeline, a song link and a jar of reasons. Similar to a digital birthday card.">
+<meta name="claude:search" content="A white and blue birthday surprise site. A PIN lock opens an envelope, then a calendar menu with six pages: birthday wish, letter, photo memories, a gift, songs with a music player, and ten reasons I love you. Similar to a digital birthday template.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Fredoka:wght@500;600&family=Great+Vibes&family=Jost:wght@300;400;600&display=swap">
 <style>
 :root{color-scheme:light;--bg1:#fbfdff;--bg2:#fff;--ink:#12306b;--soft:#4a6aa8;--blue:#2f6fed;--card:#fff;--line:#e0ebff;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-
-
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box}
-body{margin:0;font-family:Jost,Helvetica,Arial,sans-serif;font-weight:300;color:var(--ink);background:linear-gradient(180deg,var(--bg1),var(--bg2) 60%,var(--bg1));min-height:100vh;overflow-x:hidden}
+body{margin:0;font-family:Jost,Helvetica,Arial,sans-serif;font-weight:300;color:var(--ink);background:radial-gradient(circle at 15% 8%,#e3eeff,transparent 40%),radial-gradient(circle at 90% 60%,#ecf3ff,transparent 45%),#fff;min-height:100vh;overflow-x:hidden}
 .hidden{display:none!important}
-.serif,h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400}
-.center{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;position:relative;z-index:1}
-h1{font-size:clamp(2.4rem,11vw,4.4rem);margin:.15em 0;color:var(--ink);letter-spacing:.04em;text-transform:uppercase;line-height:1.1}
-h1 i{color:var(--blue);text-transform:none}
-h2{font-size:2rem;color:var(--ink);text-align:center;margin:0 0 6px}
-.eyebrow{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--blue);margin:0}
 p{color:var(--soft);line-height:1.7}
-.dots{display:flex;gap:12px;margin:16px 0}
-.dots i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--blue);display:block}
-.dots i.on{background:var(--blue)}
-.pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px}
-.pad button{height:60px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:300 1.4rem Jost,sans-serif;cursor:pointer}
-.pad button:active{background:var(--blue);color:#fff}
 .err{color:#d6455d;min-height:1.4em;font-size:.95rem}
+.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes fl{50%{transform:translateY(-8px)}}
+@keyframes pop{from{transform:scale(.6) translateY(24px);opacity:0}to{transform:none;opacity:1}}
+/* ---- LOGIN (unchanged) ---- */
 .lockbg{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto;background:radial-gradient(circle at 15% 15%,#d6e6ff,transparent 45%),radial-gradient(circle at 85% 90%,#e6f0ff,transparent 45%),#f6f9ff;transition:opacity .5s,transform .5s}
 .lockbg.out{opacity:0;transform:scale(1.06)}
 .lcard{width:100%;max-width:360px;border-radius:34px;background:var(--blue);overflow:hidden;box-shadow:0 24px 60px #2f6fed40;animation:rise .7s both}
 @keyframes rise{from{transform:translateY(40px);opacity:0}}
 .lhead{height:150px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.lhead h2{color:#fff;font-size:2.3rem;line-height:1.1;position:relative;z-index:1;font-weight:600}
+.lhead h2{color:#fff;font-family:"Cormorant Garamond",Georgia,serif;font-size:2.3rem;line-height:1.1;position:relative;z-index:1;font-weight:600;text-align:center;margin:0}
 .lhead i{position:absolute;border-radius:50%;animation:fl 5s ease-in-out infinite}
 .lhead .c1{width:130px;height:130px;background:#9cc2ff;left:-50px;top:30px}
 .lhead .c2{width:120px;height:120px;background:#dbe9ff;right:-45px;bottom:-30px;animation-delay:-2s}
 .lbody{background:#fff;border-radius:30px 30px 0 0;padding:24px 22px 24px;text-align:center}
 .lbody p{margin:0}
 .lbody small{display:block;margin-top:12px;color:var(--soft)}
-.dots{background:#f1f4f9;border-radius:30px;height:50px;align-items:center;justify-content:center;margin:12px 0 4px}
-.dots i{border-color:#b9c6dd;transition:background .2s}
+.dots{display:flex;gap:12px;background:#f1f4f9;border-radius:30px;height:50px;align-items:center;justify-content:center;margin:12px 0 4px}
+.dots i{width:13px;height:13px;border-radius:50%;border:1.5px solid #b9c6dd;display:block;transition:background .2s}
 .dots i.on{background:var(--blue);border-color:var(--blue);animation:dp .35s}
 @keyframes dp{50%{transform:scale(1.6)}}
-.pad{grid-template-columns:repeat(3,1fr);gap:8px}
-.pad button{height:50px;border-radius:26px;border:none;background:#f1f4f9;color:#1d2a44;transition:transform .12s,background .2s}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pad button{height:50px;border-radius:26px;border:none;background:#f1f4f9;color:#1d2a44;font:300 1.4rem Jost,sans-serif;cursor:pointer;transition:transform .12s,background .2s}
 .pad button:active{background:var(--blue);color:#fff;transform:scale(.88)}
 .go{width:100%;height:52px;border-radius:30px;border:none;background:#111;color:#fff;font:400 1rem Jost,sans-serif;margin-top:14px;cursor:pointer;transition:transform .12s}
 .go:active{transform:scale(.95)}
-.btn{transition:transform .12s}.btn:active,.jar:active{transform:scale(.9)}
+/* ---- TAP EFFECT ---- */
 .rip{position:fixed;width:12px;height:12px;margin:-6px;border-radius:50%;border:2px solid var(--blue);pointer-events:none;z-index:99;animation:rp .6s ease-out forwards}
 @keyframes rp{to{transform:scale(6);opacity:0}}
 .hrt{position:fixed;pointer-events:none;z-index:99;font-size:18px;animation:hr .9s ease-out forwards}
 @keyframes hr{to{transform:translateY(-70px) scale(1.5);opacity:0}}
-.shake{animation:sh .4s}
-@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.btn{border:none;background:var(--blue);color:#fff;padding:12px 28px;border-radius:30px;font:400 .95rem Jost,sans-serif;letter-spacing:.06em;cursor:pointer;margin:14px 4px 0;text-decoration:none;display:inline-block}
-.btn.alt{background:transparent;color:var(--blue);border:1px solid var(--blue)}
-section{max-width:760px;margin:0 auto;padding:56px 20px;text-align:center;position:relative;z-index:1}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:18px;backdrop-filter:blur(6px)}
-.quote{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.35rem;color:var(--ink);max-width:420px}
-.bouquet{min-height:150px;font-size:2.6rem;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:flex-end}
-.bouquet span{animation:pop .6s both}
-@keyframes pop{from{transform:scale(0) translateY(30px);opacity:0}to{transform:none;opacity:1}}
-.letter{text-align:left;font-size:1.05rem;line-height:1.9;color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;margin-top:20px}
-.pol{background:#fff;padding:8px 8px 22px;border-radius:4px;box-shadow:0 6px 18px #2f6fed33;aspect-ratio:.86;position:relative;cursor:pointer;transition:transform .2s}
-.pol:nth-child(odd){transform:rotate(-2deg)}.pol:nth-child(even){transform:rotate(2deg)}
-.pol:hover{transform:scale(1.04)}
-.pol img{width:100%;height:100%;object-fit:cover;display:block}
-.pol.empty{display:flex;align-items:center;justify-content:center;flex-direction:column;color:#4a6aa8;font-size:.8rem;border:1.5px dashed #9bbcf5;box-shadow:none;background:#ffffff99}
-.pol.empty b{font-size:2rem;color:#2f6fed;font-weight:300}
-.del{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;border:none;background:#d6455d;color:#fff;font-size:1.1rem;cursor:pointer}
-#box{position:fixed;inset:0;background:#0a1836cc;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px}
-#box .pol{max-width:340px;width:100%;transform:none!important;cursor:default;aspect-ratio:auto;padding:12px 12px 30px}
-#box img{height:auto;max-height:70vh}
-.tl{text-align:left;border-left:2px solid var(--line);margin:22px 0 0 10px;padding-left:20px}
-.tl div{margin-bottom:22px;position:relative}
-.tl div:before{content:"";position:absolute;left:-27px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--blue)}
-.tl small{color:var(--blue);letter-spacing:.2em;text-transform:uppercase;font-size:.65rem}
-.tl b{display:block;font:400 1.3rem "Cormorant Garamond",Georgia,serif;color:var(--ink)}
-.jar{font-size:4rem;cursor:pointer;display:inline-block;animation:fl 3s ease-in-out infinite}
-@keyframes fl{50%{transform:translateY(-8px)}}
-.star{position:fixed;top:-30px;color:var(--blue);opacity:.35;pointer-events:none;z-index:0;animation:fall linear infinite}
+.star{position:fixed;top:-30px;color:var(--blue);opacity:.3;pointer-events:none;z-index:0;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 .cf{position:fixed;top:-10px;width:9px;height:14px;z-index:60;pointer-events:none;animation:cf 2.8s ease-in forwards}
 @keyframes cf{to{transform:translateY(105vh) rotate(720deg);opacity:.7}}
-.nav{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;max-width:760px;margin:0 auto;position:relative;z-index:1}
-.logo{font-weight:600;color:var(--blue)}.menu{font-size:1.4rem;color:var(--ink)}
-.land,.w{max-width:760px;margin:0 auto;padding:18px 20px 40px;position:relative;z-index:1;text-align:left}
-.land .big{font:600 2.3rem/1.15 Jost,sans-serif;text-transform:none;letter-spacing:0;margin:.3em 0;color:#111c33}
-.land .big i{font-style:normal;color:var(--blue)}
-.row{display:flex;gap:12px;align-items:flex-end;margin-top:18px}
-.stores{display:flex;flex-direction:column;gap:10px;flex:1}
-.dark{background:#12306b;color:#fff;border:none;border-radius:10px;padding:10px 14px;text-align:left;text-decoration:none;cursor:pointer;font-family:Jost,sans-serif;display:block;transition:transform .12s}
-.dark:active{transform:scale(.95)}.dark small{display:block;font-size:.65rem;opacity:.8}.dark b{font-weight:600;font-size:.95rem}
-.ill{width:40%;max-width:180px;height:auto}
-.w h2.l{font:600 1.8rem/1.2 Jost,sans-serif;text-align:left;color:#111c33;margin:6px 0 16px}
-.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
-.car::-webkit-scrollbar{display:none}
-.tc{flex:0 0 78%;scroll-snap-align:start;background:var(--blue);border-radius:16px;padding:20px;color:#fff;line-height:1.6}
-.tc p{color:#fff;margin:0 0 14px}
-.who{display:flex;align-items:center;gap:10px}.who i{width:36px;height:36px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal}
-.who b{display:block;font-size:.85rem;font-weight:600}.who small{font-size:.7rem;opacity:.85}
-.pg{display:flex;gap:6px;justify-content:center;margin-top:12px}.pg i{width:7px;height:7px;border-radius:50%;background:#c8dcff;transition:background .2s,transform .2s}.pg i.on{background:var(--blue);transform:scale(1.4)}
-.stp{display:flex;align-items:center;gap:4px}
-.arr{border:none;background:none;font-size:2rem;color:var(--ink);cursor:pointer;padding:8px;transition:transform .12s}.arr:active{transform:scale(.8)}
-.sbox{flex:1;text-align:center;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;animation:pop .5s both}
-.sbox .em{font-size:4.5rem;background:#f1f6ff;border-radius:30px;width:150px;height:150px;display:flex;align-items:center;justify-content:center}
-.sbox b{font-weight:600;font-size:1.1rem;color:#111c33}.sbox span{color:var(--soft)}
-.bigbtn{width:100%;height:54px;border-radius:30px;border:none;background:var(--blue);color:#fff;font:600 1rem Jost,sans-serif;margin-top:18px;cursor:pointer;transition:transform .12s}.bigbtn:active{transform:scale(.96)}
-.yt{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#12306b;margin-top:14px}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-footer{text-align:center;padding:30px 20px 70px;color:var(--soft);position:relative;z-index:1}
+/* ---- PAGES ---- */
+#site{max-width:480px;margin:0 auto;position:relative;z-index:1}
+.scr{position:absolute;left:0;top:0;width:100%;height:0;overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;padding:36px 22px 40px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.scr.on{position:relative;height:auto;min-height:100vh;overflow:visible;opacity:1;visibility:visible;pointer-events:auto;animation:in .5s both}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+.ttl{font:600 2.1rem/1.15 Fredoka,sans-serif;color:var(--ink);margin:0 0 8px}
+.scp{font-family:"Great Vibes",cursive;font-size:2.7rem;color:var(--blue);line-height:1.1;margin:0}
+.sub{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.1rem;color:var(--soft);margin:0 0 14px}
+.dk{background:var(--ink);color:#fff;border-radius:28px;padding:22px;text-align:left;line-height:1.7;font-size:.95rem;width:100%}
+.dk p{color:#fff;margin:0 0 10px}
+.pill{background:var(--ink);color:#fff;border:none;border-radius:30px;padding:10px 38px;font:600 1rem Fredoka,sans-serif;cursor:pointer;margin-top:20px;transition:transform .12s}
+.pill:active{transform:scale(.9)}
+.pill.sm{padding:7px 18px;font-size:.85rem;margin:6px 4px 0;background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.env{width:240px;margin:50px 0 20px;overflow:visible;cursor:pointer;animation:fl 3s ease-in-out infinite;filter:drop-shadow(0 12px 14px #2f6fed33)}
+#flap{transform-origin:110px 38px;transition:transform .5s}.op #flap{transform:scaleY(-1)}
+.calc{position:relative;width:100%;margin-top:6px}
+.mon{position:absolute;right:8px;top:-26px;font-family:"Great Vibes",cursive;font-size:2.2rem;color:var(--blue);background:#fff;border-radius:14px;padding:0 10px;z-index:1}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;color:#fff;font-size:.85rem;text-align:center;align-items:center}
+.cal b{font-weight:600;opacity:.8}
+.cal span{aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.cal .td{background:#fff;color:var(--blue);border-radius:50%;font-weight:600;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.18)}}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%}
+.menu button{background:#fff;border:none;border-radius:20px;padding:14px 4px 10px;cursor:pointer;font:400 .72rem Jost,sans-serif;color:var(--ink);transition:transform .12s;display:flex;flex-direction:column;align-items:center;gap:4px}
+.menu button:active{transform:scale(.88)}.menu button i{font-style:normal;font-size:2rem}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:10px;width:100%}
+.pol{background:#fff;padding:8px 8px 22px;border-radius:4px;box-shadow:0 6px 18px #2f6fed33;aspect-ratio:.86;position:relative;cursor:pointer;transition:transform .2s}
+.pol:nth-child(odd){transform:rotate(-2.5deg)}.pol:nth-child(even){transform:rotate(2.5deg);margin-top:16px}
+.pol img{width:100%;height:100%;object-fit:cover;display:block}
+.pol.empty{display:flex;align-items:center;justify-content:center;flex-direction:column;color:#4a6aa8;font-size:.8rem;border:1.5px dashed #9bbcf5;box-shadow:none;background:#ffffff99}
+.pol.empty b{font-size:2rem;color:var(--blue);font-weight:300}
+.del{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;border:none;background:#d6455d;color:#fff;font-size:1.1rem;cursor:pointer}
+#box{position:fixed;inset:0;background:#0a1836cc;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px}
+#box .pol{max-width:340px;width:100%;transform:none!important;cursor:default;aspect-ratio:auto;padding:12px 12px 30px;margin:0}
+#box img{height:auto;max-height:70vh}
+.song{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.cover{flex:0 0 64px;height:64px;border-radius:14px;background:linear-gradient(135deg,#2f6fed,#9cc2ff);display:flex;align-items:center;justify-content:center;font-size:1.8rem}
+.song b{display:block;font-weight:600;margin-bottom:2px}
+.yt{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0a1836;width:100%}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lnk{display:inline-block;margin-top:10px;color:#9cc2ff;font-size:.85rem}
+.bub{border:3px solid var(--ink);background:#fff;padding:10px 12px;font:500 .8rem/1.4 Fredoka,sans-serif;color:var(--ink);box-shadow:4px 4px 0 #9cc2ff;max-width:200px;text-align:center}
+.giftrow{display:flex;align-items:center;gap:12px;margin:20px 0}
+.giftrow i{font-style:normal;font-size:5rem;animation:fl 3s ease-in-out infinite}
+.note{border:2px solid var(--ink);background:#fff;padding:22px 18px;width:100%;color:var(--ink);line-height:1.7}
+.wob{background:#fff;border:3px solid var(--blue);border-radius:46px 60px 50px 64px/58px 44px 62px 48px;padding:26px 22px;text-align:left;width:100%;box-shadow:6px 6px 0 #dbe9ff}
+.wob ol{margin:0;padding-left:20px;color:var(--ink);line-height:1.7;font-size:.92rem}.wob li{margin-bottom:6px}.wob h4{margin:0 0 10px;font-weight:600}
 </style>
 </head>
 <body>
@@ -131,91 +114,92 @@ footer{text-align:center;padding:30px 20px 70px;color:var(--soft);position:relat
 </div></div>
 
 <main id="site" class="hidden">
-  <header class="nav"><span class="logo">💙 For Sayang</span><span class="menu">☰</span></header>
-  <div class="land">
-    <p class="eyebrow">Today is your day</p>
-    <h1 class="big">Happy Birthday,<br><i>Sayang</i></h1>
-    <p class="quote" style="margin:12px 0 0">“Wishing you happiness, good health, and all your dreams come true.” 💙</p>
-    <div class="row">
-      <div class="stores">
-        <button class="dark" id="cake"><small>Tap for a</small><b>🎂 Surprise</b></button>
-        <a class="dark" href="https://www.youtube.com/watch?v=fMLDOTZ_rjE" target="_blank" rel="noopener"><small>Play our song</small><b>♫ Shape of My Heart</b></a>
-      </div>
-      <svg class="ill" viewBox="0 0 150 200" aria-hidden="true"><g class="fl"><path d="M45 77L75 128M95 65L75 128M115 101L75 128" stroke="#9cc2ff" stroke-width="2" fill="none"/><ellipse cx="45" cy="45" rx="26" ry="32" fill="#2f6fed"/><ellipse cx="95" cy="35" rx="24" ry="30" fill="#9cc2ff"/><ellipse cx="115" cy="75" rx="20" ry="26" fill="#fff" stroke="#2f6fed" stroke-width="3"/></g><rect x="35" y="142" width="80" height="48" rx="6" fill="#2f6fed"/><rect x="30" y="128" width="90" height="20" rx="5" fill="#12306b"/><rect x="69" y="128" width="12" height="62" fill="#dbe9ff"/></svg>
-    </div>
+
+  <div class="scr" id="s-env">
+    <p class="scp" style="margin-top:30px">Happy Birthday,</p>
+    <p class="scp" style="color:#12306b">Sayang</p>
+    <svg class="env" id="env" viewBox="0 0 220 160" aria-label="Envelope"><rect x="10" y="30" width="200" height="120" rx="8" fill="#dbe9ff" stroke="#2f6fed" stroke-width="3"/><path d="M10 150L90 90M210 150L130 90" stroke="#2f6fed" stroke-width="3" fill="none"/><text x="110" y="128" text-anchor="middle" font-size="26">💙</text><path id="flap" d="M10 38L110 105L210 38Z" fill="#bcd4ff" stroke="#2f6fed" stroke-width="3" stroke-linejoin="round"/></svg>
+    <button class="pill" id="openBtn">Open</button>
   </div>
 
-  <section class="w">
-    <p class="eyebrow">Words from my heart</p>
-    <h2 class="l">What I want you to know</h2>
-    <div class="car" id="car">
-      <div class="tc"><p>You are the calm in my chaos and the brightest part of every single day.</p><div class="who"><i>💙</i><span><b>Message 1</b><small>For Sayang</small></span></div></div>
-      <div class="tc"><p>Every moment with you feels like my favorite memory, happening in real time.</p><div class="who"><i>💙</i><span><b>Message 2</b><small>For Sayang</small></span></div></div>
-      <div class="tc"><p>I hope this year gives you as much happiness as you give to me.</p><div class="who"><i>💙</i><span><b>Message 3</b><small>For Sayang</small></span></div></div>
-      <div class="tc"><p>Thank you for being you. I love you, today and always.</p><div class="who"><i>💙</i><span><b>Message 4</b><small>For Sayang</small></span></div></div>
+  <div class="scr" id="s-menu">
+    <h2 class="ttl" style="font-size:1.4rem">Today is your happy day!</h2>
+    <div class="calc"><span class="mon">January</span><div class="dk" style="padding:26px 18px 18px"><div class="cal" id="cal"></div></div></div>
+    <h2 class="ttl" style="font-size:1.2rem;margin-top:28px">Pick which one to open first, hehe</h2>
+    <div class="dk" style="padding:16px"><div class="menu">
+      <button data-go="wish"><i>🎂</i>Wish</button><button data-go="letter"><i>💌</i>Letter</button><button data-go="mem"><i>📸</i>Memories</button>
+      <button data-go="gift"><i>🎁</i>Gift</button><button data-go="songs"><i>🎵</i>Songs</button><button data-go="why"><i>💙</i>Reasons</button>
+    </div></div>
+  </div>
+
+  <div class="scr" id="s-wish">
+    <h2 class="ttl">Birthday Wish For You</h2>
+    <svg viewBox="0 0 160 130" width="150" aria-hidden="true"><g stroke="#12306b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M80 30V52" fill="none"/><path d="M80 8C74 15 75 21 80 24C85 21 86 15 80 8Z" fill="#2f6fed" stroke="#2f6fed"/><rect x="35" y="52" width="90" height="26" rx="7" fill="#dbe9ff"/><rect x="20" y="78" width="120" height="36" rx="9" fill="#bcd4ff"/><path d="M50 52V62M80 52V66M110 52V62M40 78V90M80 78V94M120 78V90" fill="none"/><path d="M10 118H150" fill="none"/></g></svg>
+    <div class="dk" style="margin-top:14px">
+      <p>Happy Birthday, Sayang! 💙</p>
+      <p>Today is a very special day, because today the most precious person in my life was born.</p>
+      <p>I hope this new age brings you health, happiness, peace, and everything good. May every step you take be filled with reasons to smile, and may every dream you carry find its way to you.</p>
+      <p>Thank you for being my home and my favorite reason to be happy.</p>
+      <p style="margin:0">Happy Birthday, My Favorite Person. I love you endlessly.</p>
     </div>
-    <div class="pg" id="pg"></div>
-  </section>
+    <button class="pill" data-go="menu">Back</button>
+  </div>
 
-  <section class="w">
-    <p class="eyebrow">Just for you</p>
-    <h2 class="l">3 easy ways to feel loved today</h2>
-    <div class="stp"><button class="arr" id="prev">‹</button><div class="sbox" id="sbox"></div><button class="arr" id="next">›</button></div>
-    <button class="bigbtn" id="gs">Get started</button>
-  </section>
-  <section>
-    <p class="eyebrow">A little gift</p>
-    <h2>A Digital Bouquet for You</h2>
-    <div class="card"><div class="bouquet" id="bq"></div>
-      <button class="btn alt" id="bloom">Bloom 🌸</button></div>
-  </section>
-
-  <section>
-    <p class="eyebrow">From my heart</p>
-    <h2>A Letter for You</h2>
-    <div class="card letter">
-      Dear Sayang,<br><br>
-      You make ordinary days feel special, and today I want you to feel just how loved you are. Thank you for your kindness, your smile and your strength. You are the greatest gift life has given me.<br><br>
-      On this birthday, I wish that all your dreams come true, all your prayers are answered, and all your happiness is multiplied tenfold. I will always be here for you, today, tomorrow and forever.<br><br>
-      <i class="serif" style="font-size:1.2rem">With all my love, 💙</i>
+  <div class="scr" id="s-letter">
+    <h2 class="ttl" style="margin-top:30px">Letter for you</h2>
+    <div class="dk" style="margin-top:20px">
+      <p>Hi, Sayang.</p>
+      <p>If you are reading this letter, it means you have opened one of the pages I have been waiting to show you. Thank you for being in my life, and for being someone who always makes me feel loved.</p>
+      <p>Sometimes we think differently, sometimes we are both stubborn, and sometimes we are both tired. But behind all of that, I still choose you, again and again.</p>
+      <p>I don’t know what the future will look like. What I do know is that as long as I can, I want to keep building happiness with you, laugh together, and turn the small things into the biggest memories.</p>
+      <p style="margin:0">Thank you for being a beautiful part of my life. 💙</p>
     </div>
-  </section>
+    <button class="pill" data-go="menu">Back</button>
+  </div>
 
-  <section>
-    <p class="eyebrow">Our moments</p>
-    <h2>Our Photo Memories</h2>
-    <div><button class="btn alt" id="addBtn">+ Add photos</button><button class="btn alt" id="editBtn">Edit</button>
+  <div class="scr" id="s-mem">
+    <h2 class="ttl">Our Memories</h2>
+    <p class="sub">Here’s to all the memories we’ve made… and all the ones we’re yet to create.</p>
+    <div><button class="pill sm" id="addBtn">+ Add photos</button><button class="pill sm" id="editBtn">Edit</button>
     <input type="file" id="file" accept="image/*" multiple class="hidden"></div>
     <div class="grid" id="grid"></div>
-  </section>
+    <button class="pill" data-go="menu">Back</button>
+  </div>
 
-  <section>
-    <p class="eyebrow">Our story</p>
-    <h2>Memories We’ve Written Together</h2>
-    <div class="tl">
-      <div><small>The beginning</small><b>First Time We Met</b><span>The day everything changed.</span></div>
-      <div><small>Getting closer</small><b>Our First Conversation</b><span>The first words that meant a lot.</span></div>
-      <div><small>Always</small><b>Laughter That Never Ended</b><span>Every moment with you feels special.</span></div>
-    </div>
-  </section>
-
-  <section>
-    <p class="eyebrow">Our song</p>
-    <h2>Special Playlist</h2>
-    <div class="card"><b class="serif" style="font-size:1.5rem">Shape of My Heart</b><br><span style="color:var(--soft)">Backstreet Boys</span>
+  <div class="scr" id="s-songs">
+    <h2 class="ttl">Our Songs</h2>
+    <div class="dk" style="margin-top:12px">
+      <div class="song"><div class="cover">💿</div><div><b>Shape of My Heart · Backstreet Boys</b><span style="font-size:.82rem;opacity:.9">This song says what my heart wants to tell you, every time it plays.</span></div></div>
       <div class="yt" id="yt"></div>
-      <a class="btn alt" href="https://www.youtube.com/watch?v=fMLDOTZ_rjE" target="_blank" rel="noopener">Open in YouTube</a></div>
-  </section>
+      <a class="lnk" href="https://www.youtube.com/watch?v=fMLDOTZ_rjE" target="_blank" rel="noopener">Open in YouTube</a>
+    </div>
+    <button class="pill" data-go="menu">Back</button>
+  </div>
 
-  <section>
-    <p class="eyebrow">From my heart to yours</p>
-    <h2>Reasons I’m Grateful for You</h2>
-    <p>Tap the jar to open a reason</p>
-    <div class="jar" id="jar">🫙</div>
-    <div class="card quote" id="reason" style="margin:18px auto 0">…</div>
-  </section>
+  <div class="scr" id="s-gift">
+    <h2 class="ttl" style="margin-top:30px">A Gift for You</h2>
+    <div class="giftrow"><i>🎁</i><div class="bub">Congratulations! You found the gift box. But the real gift can’t appear right here. Hehe.</div></div>
+    <div class="note">The real gift is already prepared just for you. So after you finish exploring every page, don’t forget to ask for it. I hope you like it. 💙</div>
+    <button class="pill" data-go="menu">Back</button>
+  </div>
 
-  <footer>Made with love, just for you 💙<br>Happy Birthday, Sayang!</footer>
+  <div class="scr" id="s-why">
+    <h2 class="ttl">Reasons I Love You</h2>
+    <div class="wob"><h4>10 reasons why I love you, Sayang.</h4>
+      <ol>
+        <li>Because you always make my day better.</li>
+        <li>Because your smile can melt my tiredness away.</li>
+        <li>Because you try so hard, even when it’s not easy.</li>
+        <li>Because you make me feel safe.</li>
+        <li>Because you accept me as I am.</li>
+        <li>Because you are the one I always want to tell my stories to.</li>
+        <li>Because you teach me what patience means.</li>
+        <li>Because even the little things with you feel special.</li>
+        <li>Because you are a home I always want to return to.</li>
+        <li>And the last reason: because you are you. That alone is more than enough.</li>
+      </ol></div>
+    <button class="pill" data-go="menu">Back</button>
+  </div>
 </main>
 
 <div id="box" class="hidden"><div class="pol"><img id="big" alt="Our memory"></div></div>
@@ -255,38 +239,35 @@ footer{text-align:center;padding:30px 20px 70px;color:var(--soft);position:relat
     var h=document.createElement("span");h.className="hrt";h.textContent="💙";h.style.left=(e.clientX-9+(Math.random()*30-15))+"px";h.style.top=(e.clientY-20)+"px";document.body.appendChild(h);
     setTimeout(function(){r.remove();h.remove();},950);
   });
-  var car=$("car"),pg=$("pg"),tcs=car.children;
-  for(var i=0;i<tcs.length;i++)pg.appendChild(document.createElement("i"));
-  function dotsUp(){var k=Math.round(car.scrollLeft/(tcs[0].offsetWidth+14))||0;[].forEach.call(pg.children,function(d,j){d.className=j===k?"on":"";});}
-  car.addEventListener("scroll",dotsUp);dotsUp();
-  var st=[["🎁","1. Open your gift","Bloom the bouquet and read the letter I wrote for you."],["📸","2. Relive our memories","Look through our photos and the moments we wrote together."],["🎶","3. Play our song","Press play on Shape of My Heart and let the day feel special."]],si=0;
-  function stepUp(){var b=$("sbox");b.style.animation="none";void b.offsetWidth;b.style.animation="";b.innerHTML="<div class='em'>"+st[si][0]+"</div><b>"+st[si][1]+"</b><span>"+st[si][2]+"</span>";}
-  $("prev").onclick=function(){si=(si+2)%3;stepUp();};$("next").onclick=function(){si=(si+1)%3;stepUp();};stepUp();
-  $("gs").onclick=function(){$("bq").scrollIntoView({behavior:"smooth",block:"center"});};
+
+  function go(id){
+    [].forEach.call(document.querySelectorAll(".scr"),function(s){s.classList.remove("on");});
+    $("s-"+id).classList.add("on");window.scrollTo(0,0);
+  }
+  [].forEach.call(document.querySelectorAll("[data-go]"),function(b){b.onclick=function(){go(b.getAttribute("data-go"));};});
+  function openEnv(){$("env").classList.add("op");confetti();setTimeout(function(){go("menu");$("env").classList.remove("op");},700);}
+  $("openBtn").onclick=openEnv;$("env").onclick=openEnv;
+
+  var h="";"SMTWTFS".split("").forEach(function(d){h+="<b>"+d+"</b>";});
+  for(var i=0;i<5;i++)h+="<span></span>";
+  for(var d=1;d<=31;d++)h+="<span"+(d===4?" class='td'":"")+">"+d+"</span>";
+  $("cal").innerHTML=h;
+
   function start(){
     var f=document.createElement("iframe");f.src="https://www.youtube.com/embed/fMLDOTZ_rjE?autoplay=1&playsinline=1&loop=1&playlist=fMLDOTZ_rjE&rel=0";
     f.allow="autoplay; encrypted-media";f.title="Shape of My Heart";f.setAttribute("allowfullscreen","");$("yt").appendChild(f);
-    window.scrollTo(0,0);loadPhotos();confetti();
-    for(var i=0;i<16;i++){var s=document.createElement("div");s.className="star";s.textContent="✦";
+    go("env");loadPhotos();confetti();
+    for(var i=0;i<14;i++){var s=document.createElement("div");s.className="star";s.textContent="✦";
       s.style.left=Math.random()*100+"vw";s.style.fontSize=(10+Math.random()*14)+"px";
       s.style.animationDuration=(9+Math.random()*10)+"s";s.style.animationDelay=(-Math.random()*15)+"s";document.body.appendChild(s);}
   }
   function confetti(){
-    var c=["#2f6fed","#7aa8ff","#ffffff","#bcd4ff","#12306b"];
+    var c=["#2f6fed","#7aa8ff","#bcd4ff","#12306b","#dbe9ff"];
     for(var i=0;i<70;i++){var d=document.createElement("div");d.className="cf";
       d.style.left=Math.random()*100+"vw";d.style.background=c[i%c.length];
       d.style.animationDelay=Math.random()*.8+"s";d.style.animationDuration=(2+Math.random()*2)+"s";
       document.body.appendChild(d);setTimeout(function(x){x.remove();}.bind(null,d),5000);}
   }
-  $("cake").onclick=function(){confetti();this.querySelector("b").textContent="🎉 Happy Birthday!";};
-
-  var fl=["🌷","🌸","🌻","🌹","💐","🌼","🪻"],bi=0;
-  $("bloom").onclick=function(){
-    var n=0,t=setInterval(function(){var s=document.createElement("span");s.textContent=fl[bi++%fl.length];$("bq").appendChild(s);if(++n>=5)clearInterval(t);},180);
-  };
-
-  var rs=["Your smile makes my whole day brighter.","You are kind to everyone, even when it’s hard.","You always believe in me.","Your laugh is my favorite sound.","You make me want to be a better person.","Simply because you are you."],ri=0;
-  $("jar").onclick=function(){var r=$("reason");r.textContent=rs[ri++%rs.length];r.style.animation="none";void r.offsetWidth;r.style.animation="pop .5s both";};
 
   var photos=[],editing=false,db=null,grid=$("grid"),file=$("file");
   function openDB(cb){try{var r=indexedDB.open("bday",1);r.onupgradeneeded=function(){r.result.createObjectStore("p",{autoIncrement:true});};r.onsuccess=function(){db=r.result;cb();};r.onerror=function(){cb();};}catch(e){cb();}}
@@ -311,7 +292,7 @@ footer{text-align:center;padding:30px 20px 70px;color:var(--soft);position:relat
       d.onclick=function(){if(editing)return;$("big").src=p.src;$("box").classList.remove("hidden");};
       if(editing){var x=document.createElement("button");x.className="del";x.textContent="×";x.onclick=function(){remove(p.id);};d.appendChild(x);}
       grid.appendChild(d);});
-    for(var i=0;i<Math.max(0,3-photos.length);i++){var e=document.createElement("div");e.className="pol empty";
+    for(var i=0;i<Math.max(0,4-photos.length);i++){var e=document.createElement("div");e.className="pol empty";
       e.innerHTML="<b>+</b>Tap to add a photo";e.onclick=function(){file.click();};grid.appendChild(e);}
   }
   $("box").onclick=function(){this.classList.add("hidden");};
