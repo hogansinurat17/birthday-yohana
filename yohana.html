@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Happy Birthday, Yohana</title>
+<meta name="claude:search" content="A blue and white birthday surprise site for Yohana. A PIN lock opens a greeting with confetti, a tappable flower bouquet, a love letter, a photo gallery with polaroid pop-ups, a memory timeline, a song link and a jar of reasons. Similar to a digital birthday card.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400&display=swap">
+<style>
+:root{--bg1:#f4f8ff;--bg2:#fff;--ink:#12306b;--soft:#4a6aa8;--blue:#2f6fed;--card:#ffffffd9;--line:#c8dcff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0a1836;--bg2:#10244f;--ink:#eef4ff;--soft:#a9c2f5;--blue:#7aa8ff;--card:#16305fd9;--line:#2a4a86}}
+:root[data-theme="dark"]{--bg1:#0a1836;--bg2:#10244f;--ink:#eef4ff;--soft:#a9c2f5;--blue:#7aa8ff;--card:#16305fd9;--line:#2a4a86}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;font-family:Jost,Helvetica,Arial,sans-serif;font-weight:300;color:var(--ink);background:linear-gradient(180deg,var(--bg1),var(--bg2) 60%,var(--bg1));min-height:100vh;overflow-x:hidden}
+.hidden{display:none!important}
+.serif,h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400}
+.center{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;position:relative;z-index:1}
+h1{font-size:clamp(2.4rem,11vw,4.4rem);margin:.15em 0;color:var(--ink);letter-spacing:.04em;text-transform:uppercase;line-height:1.1}
+h1 i{color:var(--blue);text-transform:none}
+h2{font-size:2rem;color:var(--ink);text-align:center;margin:0 0 6px}
+.eyebrow{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--blue);margin:0}
+p{color:var(--soft);line-height:1.7}
+.dots{display:flex;gap:12px;margin:16px 0}
+.dots i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--blue);display:block}
+.dots i.on{background:var(--blue)}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px}
+.pad button{height:60px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:300 1.4rem Jost,sans-serif;cursor:pointer}
+.pad button:active{background:var(--blue);color:#fff}
+.err{color:#d6455d;min-height:1.4em;font-size:.95rem}
+.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.btn{border:none;background:var(--blue);color:#fff;padding:12px 28px;border-radius:30px;font:400 .95rem Jost,sans-serif;letter-spacing:.06em;cursor:pointer;margin:14px 4px 0;text-decoration:none;display:inline-block}
+.btn.alt{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+section{max-width:760px;margin:0 auto;padding:56px 20px;text-align:center;position:relative;z-index:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:18px;backdrop-filter:blur(6px)}
+.quote{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.35rem;color:var(--ink);max-width:420px}
+.bouquet{min-height:150px;font-size:2.6rem;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:flex-end}
+.bouquet span{animation:pop .6s both}
+@keyframes pop{from{transform:scale(0) translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.letter{text-align:left;font-size:1.05rem;line-height:1.9;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;margin-top:20px}
+.pol{background:#fff;padding:8px 8px 22px;border-radius:4px;box-shadow:0 6px 18px #2f6fed33;aspect-ratio:.86;position:relative;cursor:pointer;transition:transform .2s}
+.pol:nth-child(odd){transform:rotate(-2deg)}.pol:nth-child(even){transform:rotate(2deg)}
+.pol:hover{transform:scale(1.04)}
+.pol img{width:100%;height:100%;object-fit:cover;display:block}
+.pol.empty{display:flex;align-items:center;justify-content:center;flex-direction:column;color:#4a6aa8;font-size:.8rem;border:1.5px dashed #9bbcf5;box-shadow:none;background:#ffffff99}
+.pol.empty b{font-size:2rem;color:#2f6fed;font-weight:300}
+.del{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;border:none;background:#d6455d;color:#fff;font-size:1.1rem;cursor:pointer}
+#box{position:fixed;inset:0;background:#0a1836cc;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px}
+#box .pol{max-width:340px;width:100%;transform:none!important;cursor:default;aspect-ratio:auto;padding:12px 12px 30px}
+#box img{height:auto;max-height:70vh}
+.tl{text-align:left;border-left:2px solid var(--line);margin:22px 0 0 10px;padding-left:20px}
+.tl div{margin-bottom:22px;position:relative}
+.tl div:before{content:"";position:absolute;left:-27px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--blue)}
+.tl small{color:var(--blue);letter-spacing:.2em;text-transform:uppercase;font-size:.65rem}
+.tl b{display:block;font:400 1.3rem "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+.jar{font-size:4rem;cursor:pointer;display:inline-block;animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.star{position:fixed;top:-30px;color:var(--blue);opacity:.35;pointer-events:none;z-index:0;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.cf{position:fixed;top:-10px;width:9px;height:14px;z-index:60;pointer-events:none;animation:cf 2.8s ease-in forwards}
+@keyframes cf{to{transform:translateY(105vh) rotate(720deg);opacity:.7}}
+footer{text-align:center;padding:30px 20px 70px;color:var(--soft);position:relative;z-index:1}
+</style>
+</head>
+<body>
+
+<div id="lock" class="center">
+  <div style="font-size:2.4rem">💙</div>
+  <h1 style="font-size:2.2rem;text-transform:none">For You, Yohana</h1>
+  <p style="margin:0">Enter the secret code</p>
+  <div class="dots" id="dots"></div>
+  <div class="err" id="err"></div>
+  <div class="pad" id="pad"></div>
+  <p style="font-size:.85rem;margin-top:14px">Hint: your birthday, DDMMYY 💙</p>
+</div>
+
+<main id="site" class="hidden">
+  <div class="center">
+    <p class="eyebrow">Today is your day</p>
+    <h1>Happy Birthday<br><i>Yohana</i></h1>
+    <p style="margin:0;letter-spacing:.08em">Yohana Esterindah Simanjuntak</p>
+    <p class="quote">“Wishing you happiness, good health, and all your dreams come true.” 💙</p>
+    <div>
+      <button class="btn" id="cake">🎂 Tap for a surprise</button>
+      <a class="btn alt" href="https://www.youtube.com/results?search_query=Shape+of+My+Heart+Backstreet+Boys" target="_blank" rel="noopener">♫ Our song</a>
+    </div>
+  </div>
+
+  <section>
+    <p class="eyebrow">A little gift</p>
+    <h2>A Digital Bouquet for You</h2>
+    <div class="card"><div class="bouquet" id="bq"></div>
+      <button class="btn alt" id="bloom">Bloom 🌸</button></div>
+  </section>
+
+  <section>
+    <p class="eyebrow">From my heart</p>
+    <h2>A Letter for You</h2>
+    <div class="card letter">
+      Dear Yohana,<br><br>
+      You make ordinary days feel special, and today I want you to feel just how loved you are. Thank you for your kindness, your smile and your strength. You are the greatest gift life has given me.<br><br>
+      On this birthday, I wish that all your dreams come true, all your prayers are answered, and all your happiness is multiplied tenfold. I will always be here for you, today, tomorrow and forever.<br><br>
+      <i class="serif" style="font-size:1.2rem">With all my love, 💙</i>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Our moments</p>
+    <h2>Our Photo Memories</h2>
+    <div><button class="btn alt" id="addBtn">+ Add photos</button><button class="btn alt" id="editBtn">Edit</button>
+    <input type="file" id="file" accept="image/*" multiple class="hidden"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Our story</p>
+    <h2>Memories We’ve Written Together</h2>
+    <div class="tl">
+      <div><small>The beginning</small><b>First Time We Met</b><span>The day everything changed.</span></div>
+      <div><small>Getting closer</small><b>Our First Conversation</b><span>The first words that meant a lot.</span></div>
+      <div><small>Always</small><b>Laughter That Never Ended</b><span>Every moment with you feels special.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Our song</p>
+    <h2>Special Playlist</h2>
+    <div class="card"><div style="font-size:2.4rem">💿</div>
+      <b class="serif" style="font-size:1.5rem">Shape of My Heart</b><br><span style="color:var(--soft)">Backstreet Boys</span><br>
+      <a class="btn" href="https://www.youtube.com/results?search_query=Shape+of+My+Heart+Backstreet+Boys" target="_blank" rel="noopener">▶ Play</a></div>
+  </section>
+
+  <section>
+    <p class="eyebrow">From my heart to yours</p>
+    <h2>Reasons I’m Grateful for You</h2>
+    <p>Tap the jar to open a reason</p>
+    <div class="jar" id="jar">🫙</div>
+    <div class="card quote" id="reason" style="margin:18px auto 0">…</div>
+  </section>
+
+  <footer>Made with love, just for you 💙<br>Happy Birthday, Yohana!</footer>
+</main>
+
+<div id="box" class="hidden"><div class="pol"><img id="big" alt="Our memory"></div></div>
+
+<script>
+(function(){
+  var PIN="040101",buf="",$=function(i){return document.getElementById(i);};
+  var dots=$("dots"),err=$("err"),pad=$("pad");
+  for(var i=0;i<PIN.length;i++)dots.appendChild(document.createElement("i"));
+  ["1","2","3","4","5","6","7","8","9","","0","⌫"].forEach(function(k){
+    var b=document.createElement("button");
+    if(k==="")b.style.visibility="hidden";else{b.textContent=k;b.onclick=function(){press(k);};}
+    pad.appendChild(b);
+  });
+  function render(){[].forEach.call(dots.children,function(d,i){d.className=i<buf.length?"on":"";});}
+  function press(k){
+    err.textContent="";
+    if(k==="⌫"){buf=buf.slice(0,-1);render();return;}
+    if(buf.length>=PIN.length)return;
+    buf+=k;render();
+    if(buf.length===PIN.length){
+      if(buf===PIN){$("lock").classList.add("hidden");$("site").classList.remove("hidden");start();}
+      else{err.textContent="Wrong code, try again 💙";dots.classList.add("shake");setTimeout(function(){dots.classList.remove("shake");buf="";render();},400);}
+    }
+  }
+  document.addEventListener("keydown",function(e){
+    if($("lock").classList.contains("hidden"))return;
+    if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==="Backspace")press("⌫");
+  });
+
+  function start(){
+    window.scrollTo(0,0);loadPhotos();confetti();
+    for(var i=0;i<16;i++){var s=document.createElement("div");s.className="star";s.textContent="✦";
+      s.style.left=Math.random()*100+"vw";s.style.fontSize=(10+Math.random()*14)+"px";
+      s.style.animationDuration=(9+Math.random()*10)+"s";s.style.animationDelay=(-Math.random()*15)+"s";document.body.appendChild(s);}
+  }
+  function confetti(){
+    var c=["#2f6fed","#7aa8ff","#ffffff","#bcd4ff","#12306b"];
+    for(var i=0;i<70;i++){var d=document.createElement("div");d.className="cf";
+      d.style.left=Math.random()*100+"vw";d.style.background=c[i%c.length];
+      d.style.animationDelay=Math.random()*.8+"s";d.style.animationDuration=(2+Math.random()*2)+"s";
+      document.body.appendChild(d);setTimeout(function(x){x.remove();}.bind(null,d),5000);}
+  }
+  $("cake").onclick=function(){confetti();this.textContent="🎉 Happy Birthday!";};
+
+  var fl=["🌷","🌸","🌻","🌹","💐","🌼","🪻"],bi=0;
+  $("bloom").onclick=function(){
+    var n=0,t=setInterval(function(){var s=document.createElement("span");s.textContent=fl[bi++%fl.length];$("bq").appendChild(s);if(++n>=5)clearInterval(t);},180);
+  };
+
+  var rs=["Your smile makes my whole day brighter.","You are kind to everyone, even when it’s hard.","You always believe in me.","Your laugh is my favorite sound.","You make me want to be a better person.","Simply because you are you."],ri=0;
+  $("jar").onclick=function(){$("reason").textContent=rs[ri++%rs.length];};
+
+  var photos=[],editing=false,db=null,grid=$("grid"),file=$("file");
+  function openDB(cb){try{var r=indexedDB.open("bday",1);r.onupgradeneeded=function(){r.result.createObjectStore("p",{autoIncrement:true});};r.onsuccess=function(){db=r.result;cb();};r.onerror=function(){cb();};}catch(e){cb();}}
+  function loadPhotos(){openDB(function(){
+    if(!db){draw();return;}
+    try{var out=[],c=db.transaction("p","readonly").objectStore("p").openCursor();
+      c.onsuccess=function(){var u=c.result;if(u){out.push({id:u.key,src:u.value});u.continue();}else{photos=out;draw();}};
+      c.onerror=function(){draw();};}catch(e){draw();}
+  });}
+  function save(src){var it={id:Date.now()+Math.random(),src:src};
+    if(db){try{var q=db.transaction("p","readwrite").objectStore("p").add(src);q.onsuccess=function(){it.id=q.result;};}catch(e){}}
+    photos.push(it);draw();}
+  function remove(id){if(db){try{db.transaction("p","readwrite").objectStore("p").delete(id);}catch(e){}}
+    photos=photos.filter(function(p){return p.id!==id;});draw();}
+  function shrink(f,cb){var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){
+    var s=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement("canvas");
+    c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.85));};im.src=rd.result;};rd.readAsDataURL(f);}
+  function draw(){
+    grid.innerHTML="";
+    photos.forEach(function(p){var d=document.createElement("div");d.className="pol";
+      var im=document.createElement("img");im.src=p.src;im.alt="Our memory";d.appendChild(im);
+      d.onclick=function(){if(editing)return;$("big").src=p.src;$("box").classList.remove("hidden");};
+      if(editing){var x=document.createElement("button");x.className="del";x.textContent="×";x.onclick=function(){remove(p.id);};d.appendChild(x);}
+      grid.appendChild(d);});
+    for(var i=0;i<Math.max(0,3-photos.length);i++){var e=document.createElement("div");e.className="pol empty";
+      e.innerHTML="<b>+</b>Tap to add a photo";e.onclick=function(){file.click();};grid.appendChild(e);}
+  }
+  $("box").onclick=function(){this.classList.add("hidden");};
+  $("addBtn").onclick=function(){file.click();};
+  $("editBtn").onclick=function(){editing=!editing;this.textContent=editing?"Done":"Edit";draw();};
+  file.onchange=function(){[].forEach.call(file.files,function(f){shrink(f,save);});file.value="";};
+  draw();
+})();
+</script>
+</body>
+</html>
