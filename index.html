@@ -13,10 +13,10 @@
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:var(--f);font-weight:400;color:var(--navy);background:#fff;min-height:100vh;overflow-x:hidden}
+body{margin:0;font-family:var(--f);font-weight:700;color:var(--navy);background:#fff;min-height:100vh;overflow-x:hidden}
 .hidden{display:none!important}
 p{line-height:1.7;margin:0 0 10px}
-button{font-family:var(--f);transition:transform .12s}
+button{font-family:var(--f);font-weight:700;transition:transform .12s}
 button:active{transform:scale(.93)}
 @keyframes bob{50%{transform:translateY(-9px)}}
 @keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
@@ -28,7 +28,7 @@ button:active{transform:scale(.93)}
 .lcard{width:100%;max-width:360px;border-radius:34px;background:var(--blue);overflow:hidden;box-shadow:0 24px 60px #3b6ff040;animation:rise .7s both}
 @keyframes rise{from{transform:translateY(40px);opacity:0}}
 .lhead{height:140px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.lhead h2{color:#fff;font-size:2rem;line-height:1.15;position:relative;z-index:1;text-align:center;margin:0;font-weight:400}
+.lhead h2{color:#fff;font-size:2rem;line-height:1.15;position:relative;z-index:1;text-align:center;margin:0;font-weight:700}
 .lhead i{position:absolute;border-radius:50%;animation:bob 5s ease-in-out infinite}
 .c1{width:130px;height:130px;background:#9cc2ff;left:-50px;top:30px}
 .c2{width:120px;height:120px;background:#dbe9ff;right:-45px;bottom:-30px;animation-delay:-2s!important}
@@ -63,9 +63,9 @@ button:active{transform:scale(.93)}
 .dv{position:absolute;left:0;top:-39px;width:100%;height:40px;display:block}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s}
 .rv.in{opacity:1;transform:none}
-.big{font-size:clamp(2.2rem,10.5vw,3.3rem);line-height:1.1;margin:0 0 6px;font-weight:400}
+.big{font-size:clamp(2.2rem,10.5vw,3.3rem);line-height:1.1;margin:0 0 6px;font-weight:700}
 .big span{color:var(--blue)}
-.ttl{font-size:2rem;line-height:1.15;margin:0 0 6px;font-weight:400}
+.ttl{font-size:2rem;line-height:1.15;margin:0 0 6px;font-weight:700}
 .sub{margin:0 0 22px;opacity:.85}
 .s1{background:var(--sky);padding-top:60px;overflow:hidden}
 .bub{position:absolute;border-radius:50%;background:#fff;opacity:.55;animation:bob 7s ease-in-out infinite}
@@ -79,7 +79,7 @@ button:active{transform:scale(.93)}
 .edit .slot{outline:3px dashed var(--blue);cursor:pointer}
 .edit .slot:after{content:"📷";position:absolute;right:6px;bottom:6px;font-size:1rem;background:#fff;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;z-index:2}
 .wish{background:#fff;border-radius:34px 34px 34px 10px;padding:22px 22px 14px;text-align:left;box-shadow:0 9px 0 #b7d7ff}
-.wish h3{margin:0 0 8px;font-size:1.35rem;font-weight:400;color:var(--blue)}
+.wish h3{margin:0 0 8px;font-size:1.35rem;font-weight:700;color:var(--blue)}
 .s2{background:var(--lav)}
 .s2 .ttl{color:#4a3a9a}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px}
@@ -88,19 +88,23 @@ button:active{transform:scale(.93)}
 .pl:before{content:"";position:absolute;top:-9px;left:50%;width:46px;height:16px;margin-left:-23px;background:#ffd0e0;opacity:.9;transform:rotate(-4deg);z-index:2}
 .pl:nth-child(3n+2):before{background:#c9e6ff}.pl:nth-child(3n):before{background:#fff0b8}
 .pl .slot{aspect-ratio:1}
-.pl b{display:block;font-weight:400;color:#5b4bb0;margin-top:6px;font-size:.95rem}
+.pl b{display:block;font-weight:700;color:#5b4bb0;margin-top:6px;font-size:.95rem}
 .s3{background:var(--peach)}
 .s3 .ttl{color:var(--choc)}
-.cb{position:relative;background:var(--choc);border-radius:30px;padding:30px 16px 16px;box-shadow:0 10px 0 #4a2a1b;margin-top:26px}
-.bow{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:2.4rem}
-.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.ch{aspect-ratio:1;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:.72rem;color:#fff;background:var(--c);transition:transform .15s,background .5s}
+.jar{width:min(84vw,310px);margin:34px auto 0;animation:swayj 7s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes swayj{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.lid{width:46%;height:34px;margin:0 auto;background:#c98f5a;border-radius:12px 12px 5px 5px;box-shadow:inset 0 -6px 0 #a8743f;position:relative;z-index:2}
+.neck{width:60%;height:30px;margin:0 auto;border:4px solid #fff;border-bottom:none;border-radius:16px 16px 0 0;background:#ffffff66}
+.glass{position:relative;height:350px;border:4px solid #fff;border-radius:50px 50px 72px 72px;background:linear-gradient(160deg,#ffffffb8,#fff6e8aa);box-shadow:inset 0 0 34px #fff,0 10px 0 #ecd2ac;overflow:hidden}
+.glass:before{content:"";position:absolute;left:14px;top:26px;width:13px;height:58%;border-radius:10px;background:#ffffffe6;z-index:2;pointer-events:none}
+.ch{position:absolute;width:23%;aspect-ratio:1;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:.6rem;color:#fff;background:var(--c);box-shadow:0 4px 0 #0002;animation:drift var(--t) ease-in-out infinite;transition:background .5s}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(-5deg)}50%{transform:translate(var(--dx),var(--dy)) rotate(6deg)}}
 .ch:nth-child(3n+1){border-radius:50%}.ch:nth-child(3n+2){border-radius:18px}.ch:nth-child(3n){border-radius:42% 42% 50% 50%}
-.ch i{font-style:normal;font-size:1.6rem}
+.ch i{font-style:normal;font-size:1.5rem}
 .ch.open{background:#3c2314;color:#e6c8a6}
 .ch.open i{animation:pop .5s}
 .wc{background:#fff;border-radius:26px;padding:20px;margin-top:26px;box-shadow:0 8px 0 #ffd2a0;text-align:left;min-height:130px}
-.wc h4{margin:0 0 6px;font-size:1.3rem;font-weight:400;color:var(--choc)}
+.wc h4{margin:0 0 6px;font-size:1.3rem;font-weight:700;color:var(--choc)}
 .wc.n{animation:pop .45s both}
 .s4{background:linear-gradient(180deg,#3b6ff0,#2a55d0);color:#fff;overflow:hidden;padding-bottom:110px}
 .s4 .big span{color:#cfe2ff}
@@ -158,8 +162,8 @@ button:active{transform:scale(.93)}
       </div>
       <div class="wish rv">
         <h3>A wish from me 💙</h3>
-        <p>Sayang, 26 years ago the world got a little brighter, and I’m so thankful that I get to know you. Your twenties are not always easy, but you handle them in such a beautiful, brave way.</p>
-        <p>Thank you for every laugh, every patient moment, and every time you made an ordinary day feel special. I hope this year is gentle with you, and that you feel just how loved you are.</p>
+        <p>Sayang, 26 tahun yang lalu dunia jadi sedikit lebih terang, dan aku bersyukur sekali bisa mengenalmu. Usia dua puluhan memang tidak selalu mudah, tapi kamu menjalaninya dengan cara yang indah dan berani.</p>
+        <p>Terima kasih untuk setiap tawa, setiap kesabaran, dan setiap kali kamu membuat hari biasa terasa istimewa. Semoga tahun ini lembut padamu, dan kamu bisa merasakan betapa kamu dicintai.</p>
       </div>
     </div>
   </section>
@@ -176,9 +180,9 @@ button:active{transform:scale(.93)}
   <section class="sec s3">
     <svg class="dv" viewBox="0 0 400 40" preserveAspectRatio="none"><path fill="#fff0da" d="M0 40V20Q50 0 100 20T200 20T300 20T400 20V40Z"/></svg>
     <div class="w">
-      <h2 class="ttl rv">A box of wishes</h2>
+      <h2 class="ttl rv">Wishes in a bottle</h2>
       <p class="sub rv">Pick a chocolate, there’s a wish hiding inside</p>
-      <div class="cb rv"><span class="bow">🎀</span><div class="cg" id="cg"></div></div>
+      <div class="jar rv"><div class="lid"></div><div class="neck"></div><div class="glass" id="cg"></div></div>
       <div class="wc" id="wc"><h4>Hmm, which one first?</h4><p style="margin:0">Tap a chocolate to unwrap your wish.</p></div>
     </div>
   </section>
@@ -258,17 +262,17 @@ button:active{transform:scale(.93)}
   $("grid").innerHTML=g;
 
   // chocolates
-  var W=[["💼","Career","May your hard work be seen, your ideas be trusted, and every door you knock on open with a smile. You are going to go far, I just know it.","#6aa6ff"],
-  ["🍀","Health","May your body stay strong and your mind stay calm. Rest well, eat well, and always take care of yourself first.","#8fe0c0"],
-  ["💙","Love","May you always feel loved, in big ways and in small ones. I will keep choosing you, every single day.","#ff9fbf"],
-  ["☀️","Happiness","May your days be full of laughter, good food, and little moments that make you smile for no reason.","#ffd36e"],
-  ["⭐","Dreams","May every dream you are carrying find its way to you, even the quiet ones you haven’t told anyone yet.","#b9a6ff"],
-  ["🏡","Family","May your home always be warm, your family healthy, and your table full of people who love you.","#ffb27a"],
-  ["☕","Friends","May you be surrounded by people who cheer for you the loudest and sit with you on the hard days.","#7fd3ff"],
-  ["🌿","Peace","May your heart feel light, your worries get smaller, and your path this year be gentle.","#9be08f"],
-  ["🌟","Fortune","May good luck find you in surprising places, and may this year be generous with you in every way.","#ff8fa3"]];
-  var cg=$("cg");
-  W.forEach(function(w,i){var b=document.createElement("button");b.className="ch";b.style.setProperty("--c",w[3]);b.innerHTML="<i>"+w[0]+"</i>"+w[1];
+  var W=[["💼","Career","Semoga kerja kerasmu selalu terlihat, ide-idemu dipercaya, dan setiap pintu yang kamu ketuk terbuka dengan senyuman. Kamu pasti akan melangkah jauh, aku yakin.","#6aa6ff"],
+  ["🍀","Health","Semoga tubuhmu selalu kuat dan pikiranmu tenang. Istirahat yang cukup, makan yang baik, dan selalu utamakan dirimu sendiri.","#8fe0c0"],
+  ["💙","Love","Semoga kamu selalu merasa dicintai, dalam hal besar maupun kecil. Aku akan terus memilihmu, setiap hari.","#ff9fbf"],
+  ["☀️","Happiness","Semoga hari-harimu penuh tawa, makanan enak, dan momen-momen kecil yang membuatmu tersenyum tanpa alasan.","#ffd36e"],
+  ["⭐","Dreams","Semoga setiap mimpi yang kamu bawa menemukan jalannya, bahkan mimpi diam-diam yang belum kamu ceritakan ke siapa pun.","#b9a6ff"],
+  ["🏡","Family","Semoga rumahmu selalu hangat, keluargamu sehat, dan meja makanmu penuh dengan orang-orang yang menyayangimu.","#ffb27a"],
+  ["☕","Friends","Semoga kamu dikelilingi orang-orang yang bersorak paling keras untukmu dan menemanimu di hari-hari yang berat.","#7fd3ff"],
+  ["🌿","Peace","Semoga hatimu terasa ringan, kekhawatiranmu mengecil, dan jalanmu tahun ini terasa lembut.","#9be08f"],
+  ["🌟","Fortune","Semoga keberuntungan menemukanmu di tempat-tempat tak terduga, dan semoga tahun ini murah hati padamu dalam segala hal.","#ff8fa3"]];
+  var cg=$("cg"),P=[[6,6],[38,3],[69,8],[4,35],[36,33],[68,37],[9,64],[40,62],[69,65]];
+  W.forEach(function(w,i){var b=document.createElement("button");b.className="ch";b.style.setProperty("--c",w[3]);b.style.left=P[i][0]+"%";b.style.top=P[i][1]+"%";b.style.setProperty("--dx",(i%2?13:-13)+"px");b.style.setProperty("--dy",(i%3?-11:11)+"px");b.style.setProperty("--t",(6+(i%4)*1.3)+"s");b.style.animationDelay=(-i*1.4)+"s";b.innerHTML="<i>"+w[0]+"</i>"+w[1];
     b.onclick=function(){b.classList.add("open");var c=$("wc");c.innerHTML="<h4>"+w[0]+" "+w[1]+"</h4><p style='margin:0'>"+w[2]+"</p>";c.classList.remove("n");void c.offsetWidth;c.classList.add("n");};
     cg.appendChild(b);});
 
