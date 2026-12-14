@@ -305,7 +305,7 @@ button:active{transform:scale(.93)}
     
     <div class="w s1g">
       <div class="lt">
-        <h1 class="big split">happyy level uppp,<br><span class="bl">yoyowww :)</span></h1>
+        <h1 class="big split late">Happyy level uppp,<br><span class="bl">Yoyowww :)</span></h1>
         <div class="calw" id="calw">
           <div class="cal2"><i class="rng r1"></i><i class="rng r2"></i><div class="ch2">January 2027</div><div class="cg2" id="cg2"></div></div>
           <div class="cbub">This is your birthday!<small>(yes, I circled it for you)</small></div>
@@ -358,7 +358,7 @@ button:active{transform:scale(.93)}
       <p class="sub rv" style="--d:.3s">Ambil cokelatnya, sayang. Ada berbagai wishes untuk kamu</p>
       <div class="rv zoom"><div class="jar"><div class="lid"></div><div class="neck"></div><div class="glass" id="cg"></div></div></div>
       <div class="wc" id="wc"><h4>Hmm, which one first?</h4><p style="margin:0">Tap a chocolate to unwrap your wish.</p></div>
-      <div class="nw rv"><button class="nxt" data-n="s4" style="--c:#3b6ff0;--c2:#b7d7ff">Sudah dapat semua wish-nya? Klik disini, ada satu hal terakhir dari aku&nbsp;:)</button></div>
+      <div class="nw rv"><button class="nxt lk" id="n3" data-n="s4" style="--c:#3b6ff0;--c2:#b7d7ff">Sudah dapat semua wish-nya? Klik disini, ada satu hal terakhir dari aku&nbsp;:)</button></div>
     </div>
   </section>
 
@@ -482,8 +482,9 @@ button:active{transform:scale(.93)}
   });})(el);}
   function reveal(){
     [].forEach.call(document.querySelectorAll(".split"),splitW);
+    setTimeout(function(){[].forEach.call(document.querySelectorAll(".split.late"),function(e){e.classList.add("in");});},3700);
     [].forEach.call(document.querySelectorAll(".pl"),function(e,i){e.style.setProperty("--d",((i%4)*.12)+"s");});
-    var els=document.querySelectorAll(".rv,.split"),secs=document.querySelectorAll(".sec");
+    var els=[].filter.call(document.querySelectorAll(".rv,.split"),function(e){return !e.classList.contains("late");}),secs=document.querySelectorAll(".sec");
     if(!("IntersectionObserver" in window)){[].forEach.call(els,function(e){e.classList.add("in");});[].forEach.call(secs,function(e){e.classList.add("seen");});return;}
     var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);}});},{threshold:.15});
     var so=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("seen");so.unobserve(x.target);}});},{threshold:.03});
@@ -541,7 +542,7 @@ button:active{transform:scale(.93)}
   ["🌟","Fortune","Semoga keberuntungan menemukanmu di tempat-tempat tak terduga, dan semoga tahun ini murah hati padamu dalam segala hal.","#ff8fa3"]];
   var cg=$("cg"),P=[[6,6],[38,3],[69,8],[4,35],[36,33],[68,37],[9,64],[40,62],[69,65]];
   W.forEach(function(w,i){var b=document.createElement("button");b.className="ch";b.style.setProperty("--c",w[3]);b.style.left=P[i][0]+"%";b.style.top=P[i][1]+"%";b.style.setProperty("--dx",(i%2?13:-13)+"px");b.style.setProperty("--dy",(i%3?-11:11)+"px");b.style.setProperty("--t",(6+(i%4)*1.3)+"s");b.style.animationDelay=(-i*1.4)+"s";b.setAttribute("aria-label",w[1]);b.innerHTML="<i>"+w[0]+"</i>";
-    b.onclick=function(){b.classList.add("open");var c=$("wc");c.innerHTML="<h4>"+w[0]+" "+w[1]+"</h4><p style='margin:0'>"+w[2]+"</p>";c.classList.remove("n");void c.offsetWidth;c.classList.add("n");};
+    b.onclick=function(){b.classList.add("open");if(document.querySelectorAll(".ch.open").length>=W.length){var n3=$("n3");n3.classList.remove("lk");setTimeout(function(){var r=n3.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)n3.scrollIntoView({behavior:"smooth",block:"center"});},900);}var c=$("wc");c.innerHTML="<h4>"+w[0]+" "+w[1]+"</h4><p style='margin:0'>"+w[2]+"</p>";c.classList.remove("n");void c.offsetWidth;c.classList.add("n");};
     cg.appendChild(b);});
 
   // photos (stored in this browser)
