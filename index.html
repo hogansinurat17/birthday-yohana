@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Happy Birthdayy, Yoyow!</title>
+<title>Happy Birthday, Yoyow!</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#060f20;--navy:#102b48;--blue:#a8d0ff;--blue2:#6ba7e7;--white:#edf6ff;--muted:#b0c6df;--line:#9ac9fa35;--coffee:#80543a;--pink:#ffc4d9;--font:"Nunito","DM Sans",Arial,sans-serif}
@@ -12,7 +12,7 @@ body{font-family:var(--font);color:var(--white);background:radial-gradient(ellip
 button,input{font:inherit}button{cursor:pointer;color:inherit;touch-action:manipulation}button:focus-visible,input:focus-visible{outline:3px solid #bcdaff;outline-offset:3px}button:disabled{cursor:default;opacity:.45}button:active:not(:disabled){transform:scale(.97)}[hidden]{display:none!important}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4.6vw,53px);line-height:1.06;letter-spacing:-1.6px;font-weight:900}h2{font-size:clamp(24px,3.2vw,38px);line-height:1.12;letter-spacing:-.7px;font-weight:900}h3{font-size:21px;line-height:1.2}p{line-height:1.48}.sub{color:var(--muted);font-size:15px;line-height:1.45;margin:10px auto 0;max-width:590px}.small{font-size:12px;color:var(--muted)}.pill{border:1px solid #c0dfff9c;border-radius:999px;padding:12px 24px;background:linear-gradient(180deg,#bcdfff,#80b5ec);color:#143456;font-weight:800;box-shadow:0 8px 26px #00152c4d;transition:transform .15s;min-height:44px}.pill.secondary{color:#c8dcf4;background:#112e4b;border-color:#719acb6b;box-shadow:none}.row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.actions{margin-top:21px}.blue{color:#acd4ff}.glass{border:1px solid var(--line);background:linear-gradient(155deg,#5a8bbb26,#183a5b36);box-shadow:0 15px 48px #030b1b66,inset 0 1px 0 #b6ddff16;border-radius:21px}.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0)}
 /* The entire experience is a single viewport; stage fitting scales only if needed. */
-#app{height:100svh;height:100dvh;position:relative;isolation:isolate;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:max(12px,env(safe-area-inset-top)) max(15px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(15px,env(safe-area-inset-left));gap:8px;overflow:hidden}
+#app{height:100vh;height:100svh;height:100dvh;position:relative;isolation:isolate;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:max(12px,env(safe-area-inset-top)) max(15px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(15px,env(safe-area-inset-left));gap:8px;overflow:hidden}
 #stars{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}.star{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#9bd3ff;box-shadow:0 0 11px #9bd3ff;opacity:var(--o);animation:floatStar var(--t) ease-in-out infinite alternate;animation-delay:var(--d)}@keyframes floatStar{to{transform:translateY(-24px) translateX(9px);opacity:.08}}
 #top{min-height:30px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;position:relative;z-index:2}.brand{font-size:12px;color:#bed5ec;letter-spacing:.03em;display:flex;gap:7px;align-items:center}.brand i{font-style:normal;font-size:16px}.dots{display:flex;gap:5px;align-items:center;justify-content:center}.dot{border:0;width:7px;height:7px;padding:0;border-radius:99px;background:#b6d6ff43;transition:width .25s,background .25s}.dot.past{background:#8ab8eb}.dot.active{width:23px;background:#dbecff}.dot:disabled{opacity:.55}.step{justify-self:end;color:#bbd2ec;font-size:12px;white-space:nowrap}
 #body{display:grid;grid-template-columns:minmax(74px,134px) minmax(0,960px) minmax(74px,134px);align-items:center;justify-content:center;gap:clamp(12px,3vw,40px);min-height:0;width:min(100%,1480px);margin:auto;height:100%}
@@ -21,7 +21,15 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4.6vw,53px);line-height:1.06;letter-
 #stage{position:relative;min-height:0;width:100%;height:100%;overflow:hidden;container-type:inline-size}
 .slide{position:absolute;width:min(100%,780px);left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--fit,1));transform-origin:center center;text-align:center;padding:8px 12px;display:none}.slide.active{display:block}.slide.active .scene{animation:sceneIn .42s ease-out both}@keyframes sceneIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
 #bottom{min-height:34px;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:8px;font-size:12px;color:#aec6e2;z-index:2}.nav-back,.music{border:1px solid #7195bf55;color:#d6e8fb;background:#122c4766;padding:7px 12px;border-radius:999px;justify-self:start;min-height:32px}.music{justify-self:end}.footer-note{text-align:center;white-space:nowrap;color:#8ba8c7;font-size:11px}.nav-back[disabled]{opacity:.3}
-#app.private #top,#app.private .rail,#app.private #bottom{visibility:hidden}#app.private #body{grid-template-columns:minmax(0,700px)}
+/* The private opening pages must not reserve space for the hidden photo rails.
+   Put their stage directly in the full viewport, independent of the story grid. */
+#app.private #top,#app.private .rail,#app.private #bottom{display:none!important}
+#app.private #body{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+#app.private #stage{width:100%;height:100%;min-height:0;overflow:hidden}
+#app.private .slide{width:min(100%,540px)}
+#app.private .login-card{opacity:1;animation:none}
+#body{grid-template-rows:minmax(0,1fr)}
+#stage{min-width:0;align-self:stretch}
 /* PIN */
 .login-card{width:min(100%,365px);margin:auto;padding:25px 25px 21px;text-align:center;border-radius:28px;background:linear-gradient(145deg,#244768d9,#101f36f5);border:1px solid #aacfff4a;box-shadow:0 22px 75px #0008}
 .login-icon{display:grid;place-items:center;margin:0 auto 12px;width:55px;height:55px;border-radius:20px;background:#a8d1ff18;border:1px solid #a8d1ff40;font-size:27px}.login-card h1{font-size:31px;letter-spacing:-.8px}.login-card .sub{font-size:13px;margin-top:6px}.pin-dots{display:flex;justify-content:center;gap:8px;margin:18px 0 4px}.pin-dots i{width:13px;height:13px;border:1px solid #adcef08c;border-radius:50%;background:#051a31}.pin-dots i.on{background:#bcdeff;box-shadow:0 0 10px #92c2ff80}.pin-err{height:19px;color:#ffc4d9;font-size:12px}.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px auto 10px}.pin-pad button{border:1px solid #b6d9ff20;background:#8cbee914;border-radius:12px;height:45px;font-size:21px;font-weight:800}.pin-pad button:hover{background:#8cbee934}.pin-pad .empty{visibility:hidden}.shake{animation:shake .32s}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
@@ -140,9 +148,9 @@ function fit(){
  const slide=$(STAGES[current]),stage=$("stage");
  if(!slide||!slide.classList.contains("active"))return;
  slide.style.setProperty("--fit","1");
- const w=slide.offsetWidth,h=slide.offsetHeight;
- if(!w||!h)return;
- const ratio=Math.min(1,(stage.clientWidth-4)/w,(stage.clientHeight-4)/h);
+ const w=slide.offsetWidth,h=slide.offsetHeight,sw=stage.clientWidth,sh=stage.clientHeight;
+ if(!w||!h||sw<20||sh<20)return;
+ const ratio=Math.min(1,(sw-4)/w,(sh-4)/h);
  slide.style.setProperty("--fit",Math.max(.1,ratio).toFixed(4));
 }
 function queueFit(){cancelAnimationFrame(fitPending);fitPending=requestAnimationFrame(fit)}
