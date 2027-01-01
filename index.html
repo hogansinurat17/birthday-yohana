@@ -72,6 +72,139 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4.6vw,53px);line-height:1.06;letter-
 @media(max-width:520px){#app{padding:10px 12px 10px;gap:5px}#top{grid-template-columns:1fr auto;gap:5px;min-height:35px}.dots{grid-row:2;grid-column:1/3}.step{grid-row:1;grid-column:2}.brand{grid-row:1;grid-column:1}.slide{padding:5px 2px}.cover{width:130px;height:130px}.letter{padding:20px 22px 16px}.letter p,.final-card p{font-size:14px}.ticket{grid-template-columns:1fr 104px}.ticket-main{padding:17px 15px}.ticket h3{font-size:19px}.ticket-main p{font-size:12px}.ticket-perf{padding:12px 7px}.stamp-heart{width:45px;height:45px;font-size:20px}.jar-layout{display:flex;flex-direction:column;gap:7px;margin-top:4px}.jar{width:235px;height:260px;transform:none;margin:auto}.jar-glass{top:46px}.jar-cap{height:33px}.jar-neck{top:28px}.jar-layout .wish-card{width:100%;min-height:0;padding:15px 18px;max-width:350px}.wish-card h3{font-size:17px;margin-bottom:5px}.wish-card p{font-size:13px}.wish-card small{margin-top:6px}.memory-photos{grid-template-columns:repeat(3,1fr);gap:7px;max-width:390px}.month-photo .photo{aspect-ratio:1.45}.final-card{padding:19px 20px 17px}.final-card h3{font-size:23px}.question-form .pill{padding:11px 15px}.footer-note{display:none}#bottom{grid-template-columns:1fr 1fr}.music{grid-column:2}.login-card{padding:23px 20px 18px}.pin-pad button{height:42px}.arena{height:clamp(205px,37vh,300px)}}
 @media(max-height:550px) and (min-width:801px){#app{padding:7px 13px;gap:4px}.rail{height:80vh}.polaroid{width:88px}.slide{padding:3px 4px}.arena{height:215px}.cover{width:120px;height:120px}.actions{margin-top:13px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;transition-duration:.001s!important}}
+
+/* More luminous, moving midnight-blue sky and lively controls. */
+#stars:before,#stars:after{content:"";position:absolute;pointer-events:none;border-radius:50%;filter:blur(65px);mix-blend-mode:screen;opacity:.36}
+#stars:before{width:75vw;height:44vh;left:-26vw;top:5vh;background:radial-gradient(ellipse,#477bc27d,transparent 69%);animation:auroraDrift 14s ease-in-out infinite alternate}
+#stars:after{width:72vw;height:55vh;right:-25vw;bottom:-15vh;background:radial-gradient(ellipse,#4b78b98c,transparent 70%);animation:auroraDrift 17s -5s ease-in-out infinite alternate-reverse}
+@keyframes auroraDrift{0%{transform:translate(0,0) rotate(-8deg) scale(1)}100%{transform:translate(29vw,-9vh) rotate(18deg) scale(1.15);opacity:.58}}
+#stars .star{animation:starDance var(--t) var(--d) ease-in-out infinite alternate}
+@keyframes starDance{0%{transform:translateY(0) scale(.65);opacity:.1}42%{opacity:var(--o)}65%{transform:translate(10px,-25px) scale(1.25);opacity:.7}100%{transform:translate(-10px,-45px) scale(.8);opacity:.12}}
+.sky-heart{position:absolute;bottom:-36px;left:var(--x);font-size:var(--s);color:#a5d3ff;opacity:0;text-shadow:0 0 14px #7cb6ff;animation:skyRise var(--dur) var(--delay) linear infinite;pointer-events:none}
+@keyframes skyRise{0%{transform:translate(0,0) rotate(-13deg);opacity:0}18%{opacity:.2}65%{opacity:.16}100%{transform:translate(var(--drift),-110vh) rotate(32deg);opacity:0}}
+.pill{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#eef9ff 0%,#aedbff 32%,#78b0f0 91%);border:1px solid #e3f5ff;color:#153957;box-shadow:0 0 14px #9bcfff74,0 7px 23px #4386cf75;animation:buttonGlow 3.1s ease-in-out infinite}
+.pill:before{content:"";position:absolute;width:40%;height:180%;left:-65%;top:-40%;background:linear-gradient(90deg,transparent,#fff9,transparent);transform:rotate(19deg);pointer-events:none;animation:buttonShine 4.1s ease-in-out infinite}
+.pill:hover{box-shadow:0 0 30px #a9d8ffbd,0 6px 25px #387cce9a}
+.pill.secondary{background:#183a58;color:#dbefff;border-color:#9eceff66;animation:none}
+.pill.secondary:before{display:none}
+.pill:disabled{animation:none;box-shadow:none;border-color:#9ac9fa45;background:#244b71;color:#95b7d5}
+@keyframes buttonGlow{0%,100%{box-shadow:0 0 12px #99cfff5e,0 7px 24px #468ce661}50%{box-shadow:0 0 23px #c6e8ffb0,0 9px 30px #79b8ed83}}
+@keyframes buttonShine{0%,25%{left:-65%}70%,100%{left:135%}}
+/* Whisk feedback: rising steam, bouncing beans, soft expanding coffee bubbles. */
+.whisk-cup{filter:drop-shadow(0 0 16px #87bbec32)}
+.whisk-cup.stir .cup-body{animation:cupWiggle .21s ease-out}
+.whisk-cup.stir .coffee-liquid:before{animation:surfaceRipple .25s ease-out}
+@keyframes cupWiggle{35%{transform:rotate(-2.5deg) translateY(-3px)}70%{transform:rotate(2deg)}}
+@keyframes surfaceRipple{40%{transform:scaleY(1.8);opacity:.8}100%{transform:scaleY(1)}}
+.coffee-liquid{overflow:hidden}
+.coffee-liquid:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 45%,#f6d6ae8c 0 3px,transparent 4px),radial-gradient(circle at 63% 60%,#ffddab6e 0 4px,transparent 5px),radial-gradient(circle at 78% 23%,#fff2d4ae 0 2px,transparent 3px);animation:coffeeBubbles 2.6s ease-in-out infinite}
+@keyframes coffeeBubbles{0%,100%{transform:translateY(8px);opacity:.35}50%{transform:translateY(-13px);opacity:.9}}
+.whisk-splash{position:absolute;left:var(--x);top:var(--y);width:7px;height:7px;background:#e8bd87;border-radius:50%;box-shadow:0 0 7px #fed5b6b0;pointer-events:none;z-index:6;animation:splash .53s ease-out forwards}
+@keyframes splash{to{transform:translate(var(--dx),var(--dy)) scale(.15);opacity:0}}
+.meter{box-shadow:0 0 14px #83baff42}.meter div{position:relative;box-shadow:0 0 11px #c5e0ff9e;overflow:hidden}.meter div:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(125deg,transparent 0 13px,#fff6 13px 22px);animation:meterFlow 1s linear infinite}@keyframes meterFlow{to{translate:30px 0}}
+/* Cute coffee beans dance while falling; every catch receives a visible pop. */
+.arena:before{animation:arenaDrift 10s linear infinite}
+@keyframes arenaDrift{to{background-position:27px 54px}}
+.arena:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 90%,#76a8f331,transparent 70%);pointer-events:none;animation:arenaBreathe 4s infinite alternate;z-index:-1}
+@keyframes arenaBreathe{to{opacity:.25;transform:scale(1.25)}}
+.falling .coffee-bean{animation:beanWiggle 1.1s ease-in-out infinite alternate}
+@keyframes beanWiggle{0%{transform:rotate(-34deg) scale(.95)}100%{transform:rotate(30deg) scale(1.07)}}
+.catcher.caught .little-cup{animation:cupCatch .34s cubic-bezier(.2,.9,.4,1.3)}
+@keyframes cupCatch{35%{transform:translateY(-8px) rotate(-6deg) scale(1.12)}}
+.catch-fx{position:absolute;z-index:3;font-size:17px;font-weight:900;color:#d9f0ff;text-shadow:0 0 10px #a5d4ff;pointer-events:none;animation:catchPop .55s ease-out forwards;white-space:nowrap}
+.catch-fx.bad{color:#ffd0a8}@keyframes catchPop{from{opacity:1;transform:translate(-50%,0) scale(.75)}to{opacity:0;transform:translate(-50%,-46px) scale(1.25)}}
+.counter.bump{animation:counterBump .28s ease-out}@keyframes counterBump{50%{scale:1.13;box-shadow:0 0 16px #9dd1ff83}}
+/* Real card flip motion and a glowing success message. */
+.memory-grid{perspective:850px;gap:12px}
+.memory-card{display:block;position:relative;overflow:visible;transform-style:preserve-3d;transition:transform .37s cubic-bezier(.2,.8,.25,1.15),box-shadow .25s;box-shadow:0 4px 0 #1a3a61,0 0 9px #81b3e437}
+.memory-card .back,.memory-card .front{position:absolute;inset:0;border-radius:inherit;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex!important;align-items:center;justify-content:center;flex-direction:column;pointer-events:none}
+.memory-card .back{background:linear-gradient(135deg,#6d9dd6,#2f628f);color:#e5f4ff;border:1px solid #b6ddff5e}
+.memory-card .front{transform:rotateY(180deg);background:#edf6ff;color:#2d5579;font-size:26px;gap:3px;border:1px solid #b8d5f1}
+.memory-card.open,.memory-card.matched{transform:rotateY(180deg);background:transparent}
+.memory-card.matched .front{background:#bcddff;box-shadow:inset 0 0 0 2px #e4f4ff,0 0 19px #99cbff69}
+.memory-card.matched .front:after{content:"✓";position:absolute;right:6px;top:4px;font-size:12px;color:#396eaa}
+.memory-card.match-flash{animation:matchFlash .6s ease-out}@keyframes matchFlash{40%{transform:rotateY(180deg) scale(1.09);filter:brightness(1.2)}}
+.memory-result{max-width:590px;margin:18px auto 8px;padding:22px 25px 20px;position:relative;overflow:hidden;border:1px solid #a8d5ffad;border-radius:24px;background:linear-gradient(140deg,#355e89ed,#142c4ce8);box-shadow:0 0 38px #8bbfff45,0 16px 37px #041b36a8;animation:resultReveal .5s ease-out both}
+.memory-result:before,.memory-result:after{content:"✦";position:absolute;color:#c3e0ff;font-size:22px;text-shadow:0 0 15px #bfdfff;animation:gentle 2.8s infinite}
+.memory-result:before{left:19px;top:20px}.memory-result:after{right:23px;bottom:23px;animation-delay:-1.2s}
+.memory-result .blue-heart{font-size:49px;display:block;margin:0 auto 9px;filter:drop-shadow(0 0 14px #8dcfff);animation:heartBeat 1.8s ease-in-out infinite}
+@keyframes heartBeat{0%,100%{scale:1}25%{scale:1.13}42%{scale:1}60%{scale:1.07}}
+.memory-result h3{font-size:clamp(23px,3vw,33px);color:#f2f8ff}
+.memory-result p{margin-top:9px;font-size:clamp(17px,2.4vw,25px);font-weight:800;color:#d6eaff;line-height:1.37}
+#memoryNext{font-size:12px;padding:8px 16px;min-height:35px;margin-top:12px}
+@keyframes resultReveal{from{opacity:0;transform:scale(.9) translateY(12px)}to{opacity:1;transform:none}}
+/* Gift in transit; no ticket or extra tap. */
+.delivery-art{height:140px;position:relative;max-width:300px;margin:0 auto 17px;isolation:isolate}
+.delivery-art .road{position:absolute;bottom:16px;height:4px;width:100%;left:0;background:repeating-linear-gradient(90deg,transparent 0 6px,#8ebbe7aa 6px 28px,transparent 28px 43px);border-radius:99px;animation:roadMotion .9s linear infinite}
+@keyframes roadMotion{to{background-position:-43px 0}}
+.delivery-art .parcel{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font-size:81px;filter:drop-shadow(0 8px 13px #020d20a2);animation:parcelBounce .95s ease-in-out infinite}
+@keyframes parcelBounce{50%{transform:translate(-50%,-9px) rotate(-5deg)}}
+.delivery-art .motion{position:absolute;left:12%;top:35%;font-size:30px;animation:deliveryDust 1.1s ease-out infinite}
+@keyframes deliveryDust{0%{opacity:0;transform:translateX(20px)}45%{opacity:.8}100%{opacity:0;transform:translateX(-34px)}}
+.delivery-art .love-mail{position:absolute;right:12%;top:3px;font-size:27px;animation:heartBeat 1.7s infinite}
+.delivery-copy{font-size:clamp(24px,4vw,43px);max-width:630px;margin:auto;line-height:1.2;font-weight:900}.delivery-joke{font-size:16px;color:#bdd8f5;max-width:420px;margin:15px auto 0;line-height:1.5}
+/* Six memories per slide, with bigger pictures. */
+.memory-photos{max-width:640px;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:15px}
+.month-photo{padding:7px 7px 6px;animation:photoIn .45s ease-out both;animation-delay:calc(var(--i,0)*.07s)}
+.month-photo .photo{aspect-ratio:1.36}
+.month-photo figcaption{font-size:12px}
+@keyframes photoIn{from{opacity:0;translate:0 13px;scale:.93}to{opacity:1;translate:0;scale:1}}
+/* Spacious larger glass jar, individually floating chocolate wrappers and magical opening. */
+.jar-layout{grid-template-columns:290px minmax(0,350px);gap:23px;max-width:690px;margin-top:16px}
+.jar{width:290px;height:345px;filter:drop-shadow(0 0 19px #94c7ff44) drop-shadow(0 15px 20px #0005);animation:jarFloat 4.5s ease-in-out infinite}
+@keyframes jarFloat{50%{translate:0 -5px}}
+.jar-cap{left:60px;width:170px;height:41px;background:repeating-linear-gradient(90deg,#c1e2ff 0 6px,#87acd5 6px 10px);box-shadow:inset 0 4px 0 #e2f3ff71,0 0 14px #a5d3ff44}
+.jar-neck{left:72px;width:146px;top:36px;height:29px}
+.jar-glass{top:56px;left:4px;right:4px;border-radius:44px 44px 38px 38px;box-shadow:inset 10px 0 24px #dcedff20,inset -9px 0 17px #d0e6ff25,inset 0 -8px 0 #b6dcff40,0 0 22px #9dccf329}
+.jar-glass:before{width:24px;left:12px;background:linear-gradient(90deg,#e8f6ff16,#e8f6ff4a,#e8f6ff08);animation:glassGlint 4s ease-in-out infinite}
+@keyframes glassGlint{50%{transform:translateX(9px);opacity:.4}}
+.jar-tag{top:36px;padding:7px 17px;font-size:12px}
+.chocolate-grid{inset:33px 22px 19px;gap:13px;align-content:center;justify-content:center}
+.choc{font-size:22px;aspect-ratio:1.07;animation:chocFloat 3.2s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.25s);box-shadow:0 5px 9px #041b3270,inset 0 2px 0 #eef7ff70}
+@keyframes chocFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
+.choc.open{animation:none;opacity:.84}
+.choc.selected{animation:chocOpen .45s cubic-bezier(.2,.9,.3,1.3) both;box-shadow:0 0 17px #d4edff82}
+@keyframes chocOpen{0%{scale:.8;rotate:-12deg}55%{scale:1.17;rotate:8deg}100%{scale:1;rotate:0deg}}
+.choc .wrapper-spark{position:absolute;right:5px;top:3px;color:#fff;font-size:10px;text-shadow:0 0 7px white;animation:heartBeat 2.1s infinite}
+.wish-reaction{margin:8px 0 0;min-height:35px;font-size:13px;font-weight:800;color:#416a97;line-height:1.35}
+.wish-card{border:1px solid #f1f8ff;box-shadow:0 15px 30px #04132866,0 0 16px #a4cfff2d}
+.wish-card .wish-reaction.reaction-pop{animation:popNote .3s ease-out}
+#wishNext[disabled]{opacity:.67;box-shadow:none;color:#bed3e9;background:#203d5b}
+#wishNext.ready{animation:buttonGlow 2.1s infinite}
+.jar-heart{position:absolute;color:#e6f4ff;font-size:20px;text-shadow:0 0 11px #94cfff;pointer-events:none;z-index:12;animation:jarHeart .75s ease-out forwards;left:var(--x);top:var(--y)}
+@keyframes jarHeart{0%{opacity:1;transform:scale(.45)}35%{opacity:1;transform:translateY(-12px) scale(1.3)}100%{opacity:0;transform:translate(var(--dx),-65px) scale(.7)}}
+/* Bigger, delicately decorated birthday cake with animated candle halo. */
+#cake .sub{margin-top:14px}
+.cake-button{width:280px;height:252px;margin:24px auto 22px;filter:drop-shadow(0 0 19px #88b4ee45)}
+.cake-layer{border-radius:16px 16px 25px 25px;overflow:hidden;border:1px solid #cfe7ff;box-shadow:inset 0 -7px 0 #173f6b21,0 5px 8px #07162e33}
+.cake-top{width:128px;height:59px;bottom:126px;background:linear-gradient(#ffe4f2 0 22%,#e1c4e5 22% 26%,#bedcf9 26% 77%,#9ecaf3 77%)}
+.cake-middle{width:180px;height:61px;bottom:69px;background:linear-gradient(#f7fbff 0 25%,#b9dcf9 25% 28%,#86b5e9 28% 74%,#b4d5f4 74%)}
+.cake-base{width:235px;height:70px;bottom:7px;background:linear-gradient(#e2f0ff 0 26%,#b0d3f4 26% 76%,#87b6e4 76%)}
+.cake-layer:before{left:7px;right:7px;top:21px;height:16px;background:radial-gradient(circle,#f7bad8 0 4px,transparent 4.5px) 0 0/24px 16px,radial-gradient(circle,#f9e2ae 0 2.5px,transparent 3px) 12px 3px/24px 16px}
+.cake-layer:after{content:"";position:absolute;bottom:5px;left:4%;right:4%;height:11px;background:radial-gradient(circle,#fcf7ff 0 4px,transparent 4.5px) 0 0/16px 12px;filter:drop-shadow(0 1px 1px #486c9270)}
+.cake-top:after{background:radial-gradient(circle,#fff3fa 0 4px,transparent 4.5px) 0 0/15px 12px}
+.plate{width:270px;height:17px;bottom:0;background:linear-gradient(#eff8ff,#86abd7);box-shadow:0 7px 15px #00142e91}
+.candle{top:22px;width:14px;height:55px;background:repeating-linear-gradient(-35deg,#93c6ff 0 8px,#fff 8px 13px);z-index:2;box-shadow:0 0 8px #bae0ff77}
+.flame{top:-24px;width:20px;height:34px;background:linear-gradient(#fff4bd 0%,#ffe18f 32%,#ffad55 75%,#f79248 100%);box-shadow:0 0 26px 9px #ffc76588,0 0 65px 20px #ffc76547;animation:flicker .42s ease-in-out infinite alternate}
+.flame:after{bottom:4px;left:6px;width:9px;height:15px;background:#fff9d9}
+.flame:before{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(ellipse,#ffcf7570,transparent 70%);animation:flameHalo 1.1s infinite alternate;z-index:-1}
+@keyframes flameHalo{to{scale:1.55;opacity:.36}}
+.cake-spark{position:absolute;color:#e4f4ff;font-size:23px;text-shadow:0 0 15px #a1d2ff;animation:cakeStar 2.1s ease-in-out infinite;animation-delay:var(--d);left:var(--x);top:var(--y);pointer-events:none}
+@keyframes cakeStar{0%,100%{opacity:.35;scale:.8}50%{opacity:1;scale:1.2;translate:0 -6px}}
+.cake-button.off .flame{animation:extinguish .5s forwards}.cake-button.off .cake-spark{animation:gentle 3s infinite}
+#cakeText{margin-top:19px;max-width:470px}
+.wish-modal{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#031224b8;backdrop-filter:blur(7px);z-index:15;padding:18px}
+.wish-modal-card{width:min(100%,430px);padding:25px 23px 20px;border:1px solid #d2eaff;border-radius:24px;background:linear-gradient(150deg,#e6f3ff,#b5d7f9);box-shadow:0 0 45px #7bb9f97d,0 25px 55px #0212299e;color:#183f65;animation:resultReveal .32s ease-out both;text-align:center}
+.wish-modal-card .modal-heart{display:block;font-size:42px;animation:heartBeat 1.7s infinite;margin-bottom:8px}
+.wish-modal-card strong{font-size:23px;line-height:1.2;display:block;margin-bottom:10px}
+.wish-modal-card span.modal-copy{display:block;font-size:15px;font-weight:700;line-height:1.5}
+.wish-modal-card .modal-cta{display:inline-flex;margin-top:14px;color:#244f7c;font-size:12px;border-radius:99px;background:#eaf5ff;padding:7px 13px}
+.final-line{opacity:0}.slide.active .final-line{animation:sentenceIn .25s ease-out both;animation-delay:calc(.32s + var(--i)*.29s)}@keyframes sentenceIn{from{opacity:0}to{opacity:1}}
+.slide.active .final-card .signature{animation:sentenceIn .23s 2.05s ease-out both}
+@media(max-width:800px){.jar-layout{grid-template-columns:250px minmax(0,330px);gap:13px}.jar{width:270px;height:325px;transform:scale(.94);margin:auto}.jar-cap{left:53px;width:164px}.jar-neck{left:65px;width:140px}}
+@media(max-width:520px){.memory-photos{max-width:400px;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.month-photo{padding:5px 5px 4px}.month-photo .photo{aspect-ratio:1.6}.month-photo figcaption{font-size:10px}.jar-layout{display:flex;flex-direction:column;gap:9px}.jar{width:254px;height:291px;transform:none;margin:0 auto}.jar-cap{left:48px;width:158px;height:38px}.jar-neck{left:60px;width:134px;top:34px}.jar-glass{top:51px}.jar-tag{top:34px}.chocolate-grid{inset:32px 19px 19px;gap:10px}.choc{font-size:19px;aspect-ratio:1.22}.wish-card .wish-reaction{font-size:12px;min-height:25px;margin-top:5px}.cake-button{margin:18px auto 17px}.memory-result{padding:20px 19px}.memory-result h3{font-size:25px}.memory-result p{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.final-line{opacity:1}.slide.active .final-line{animation:none!important}.pill:before,.sky-heart{display:none}}
+
 </style>
 </head>
 <body>
@@ -111,38 +244,42 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4.6vw,53px);line-height:1.06;letter-
     </div>
    </section>
    <section class="slide" id="memory">
-    <div class="scene"><h2>Coffee & Sweet Memories</h2><p class="sub">Buka kartu dan temukan enam pasangan.</p><div class="memory-grid" id="memoryGrid"></div><div class="row"><span class="memory-count" id="memoryCount">0 / 6 pasangan · 0 percobaan</span><button class="text-button" id="memoryReset">Acak ulang</button></div><p class="memory-message" id="memoryMessage" aria-live="polite">Cari yang cocok, sayang ♡</p><button class="pill next" id="memoryNext" hidden>Lanjut ke kejutanmu →</button></div>
+    <div class="scene"><h2>Coffee & Sweet Memories</h2><p class="sub">Buka kartu dan temukan enam pasangan.</p><div class="memory-grid" id="memoryGrid"></div><div class="row"><span class="memory-count" id="memoryCount">0 / 6 pasangan · 0 percobaan</span><button class="text-button" id="memoryReset">Acak ulang</button></div><p class="memory-message" id="memoryMessage" aria-live="polite">Cari yang cocok, sayang ♡</p><div class="memory-result" id="memoryResult" hidden><span class="blue-heart" aria-hidden="true">💙</span><h3>Semua pasangannya ketemu!</h3><p>Seperti kita yang tidak nyangka bisa bertemu yaa sayang.</p></div><button class="pill next" id="memoryNext" hidden>Next ke kejutan kamu →</button></div>
    </section>
    <section class="slide" id="question">
     <div class="scene"><div class="lockheart">🔒</div><h2>One last question to unlock your gift...</h2><p class="sub">Siapa yang selalu memilihmu, setiap hari?</p><form class="question-form" id="questionForm"><label for="answer" class="sr">Jawaban</label><input id="answer" type="text" placeholder="Tulis namanya..." autocomplete="off" required><button class="pill" type="submit">Unlock ♡</button></form><p class="game-text" id="answerStatus">Hint: yang bikin website ini.</p><button class="pill next" id="questionNext" hidden>Buka kado →</button></div>
    </section>
    <section class="slide" id="gift">
-    <div class="scene"><h2>A little gift for you</h2><div class="ticket"><div class="ticket-main"><div class="ticket-date">4 JANUARI · 26TH BIRTHDAY EDITION</div><h3>Birthday Ticket for Yoyow</h3><p>Untuk Yohana Esterindah Simanjuntak</p><button class="gift-button" id="giftButton" aria-label="Buka kado">🎁</button><p class="gift-message" id="giftMessage" hidden>Kado dalam perjalanan sayang, harap menunggu :)</p></div><div class="ticket-perf"><b>BIRTHDAY<br>LOVE PASS</b><span class="stamp-heart">💙</span><span>FROM HOGAN</span><small>04 · 01 · 2027</small></div></div><div class="actions"><button class="pill next" id="giftNext" hidden>Ada kenangan kecil buat kamu →</button></div></div>
+    <div class="scene"><div class="delivery-art" aria-hidden="true"><span class="motion">💨</span><span class="love-mail">💙</span><span class="parcel">📦</span><span class="road"></span></div><h1 class="delivery-copy">Kado sedang dalam perjalanan, sayang! Harap menunggu :)</h1><p class="delivery-joke">Sabar yaaa, jangan diteror kurirnya. Nanti dia gugup, paketnya malah nyasar ke aku 😂💙</p><div class="actions"><button class="pill next" id="giftNext">Ada kenangan kecil buat kamu →</button></div></div>
    </section>
    <section class="slide" id="gallery">
-    <div class="scene"><h2>Momen Kita Setahun Terakhir</h2><p class="sub">Selama kamu menjalani quarter life crisis, hehe.<br>Satu kenangan kecil untuk setiap bulan kita.</p><div class="memory-photos" id="galleryPhotos"></div><div class="actions"><button class="pill next">Kenangannya manis, kan? Yuk lanjut :)</button></div></div>
+    <div class="scene"><h2>Momen Kita Setahun Terakhir</h2><p class="sub">Selama kamu menjalani quarter life crisis, hehe.<br>January – June</p><div class="memory-photos" id="galleryPhotos"></div><div class="actions"><button class="pill next">Masih ada cerita kita, sayang →</button></div></div>
+   </section>
+   <section class="slide" id="gallery2">
+    <div class="scene"><h2>Momen Kita Setahun Terakhir</h2><p class="sub">Satu kenangan kecil untuk setiap bulan kita.<br>July – December</p><div class="memory-photos" id="galleryPhotos2"></div><div class="actions"><button class="pill next">Kenangannya manis, kan? Yuk lanjut :)</button></div></div>
    </section>
    <section class="slide" id="wishes">
-    <div class="scene"><h2>Wishes in a Bottle</h2><p class="sub">Ambil cokelatnya satu-satu, sayang. Ini doa-doa kecil dariku buat kamu.</p><div class="jar-layout"><div class="jar"><div class="jar-cap"></div><div class="jar-neck"></div><div class="jar-tag">Made with love ♡</div><div class="jar-glass"><div class="chocolate-grid" id="chocolates"></div></div></div><div class="wish-card" id="wishCard"><h3 id="wishTitle">Mana dulu nih, sayang?</h3><p id="wishText">Buka satu cokelat di dalam jar. Masing-masing ada doa yang aku simpan buat kamu.</p><small id="wishCount">0 / 9 cokelat dibuka</small></div></div><div class="actions" style="margin-top:13px"><button class="pill next" id="wishNext" hidden>Semua doanya sudah dibuka, yuk buat wish! →</button></div></div>
+    <div class="scene"><h2>Wishes in a Bottle</h2><p class="sub">Ambil cokelatnya satu-satu, sayang. Ini doa-doa kecil dariku buat kamu.</p><div class="jar-layout"><div class="jar"><div class="jar-cap"></div><div class="jar-neck"></div><div class="jar-tag">Made with love ♡</div><div class="jar-glass"><div class="chocolate-grid" id="chocolates"></div></div></div><div class="wish-card" id="wishCard"><h3 id="wishTitle">Mana dulu nih, sayang?</h3><p id="wishText">Buka satu cokelat di dalam jar. Masing-masing ada doa yang aku simpan buat kamu.</p><p class="wish-reaction" id="wishReaction" aria-live="polite">Awas, cokelatnya jangan dimakan semua sekaligus yaa 😆</p><small id="wishCount">0 / 9 cokelat dibuka</small></div></div><div class="actions" style="margin-top:13px"><button class="pill next" id="wishNext" disabled>Buka dulu semua cokelatnya yaa (0/9)</button></div></div>
    </section>
    <section class="slide" id="cake">
-    <div class="scene"><h2>Make a wish, sayang.</h2><p class="sub">To the one who makes my life brighter,</p><button class="cake-button" id="cakeButton" aria-label="Tiup lilin ulang tahun"><span class="plate"></span><span class="cake-layer cake-base"></span><span class="cake-layer cake-middle"></span><span class="cake-layer cake-top"></span><span class="candle"><span class="flame"></span></span></button><p class="sub" id="cakeText">Tap lilinnya untuk meniup dan buat permohonan.</p><div class="actions"><button class="pill next" id="cakeNext" hidden>Satu hal terakhir dari aku →</button></div></div>
+    <div class="scene"><h2>Make a wish, sayang.</h2><p class="sub">To the one who makes my life brighter,</p><button class="cake-button" id="cakeButton" aria-label="Buat wish dan tiup lilin ulang tahun"><i class="cake-spark" style="--x:7%;--y:22%;--d:-.3s">✦</i><i class="cake-spark" style="--x:85%;--y:28%;--d:-.8s">✧</i><i class="cake-spark" style="--x:72%;--y:5%;--d:-1.2s">✦</i><i class="cake-spark" style="--x:12%;--y:56%;--d:-1.7s">✧</i><span class="plate"></span><span class="cake-layer cake-base"></span><span class="cake-layer cake-middle"></span><span class="cake-layer cake-top"></span><span class="candle"><span class="flame"></span></span></button><p class="sub" id="cakeText">Tap lilinnya untuk meniup dan buat permohonan.</p><div class="actions"><button class="pill next" id="cakeNext" hidden>Satu hal terakhir dari aku →</button></div></div>
    </section>
    <section class="slide" id="final">
-    <div class="scene"><h2>Happy Birthday, Yoyow! ✨</h2><div class="final-card"><span class="heart">💙</span><div class="note-label">A LITTLE LOVE LETTER · 04 JANUARI 2027</div><h3>Yohana Esterindah Simanjuntak</h3><p>Selamat ulang tahun, sayang. Aku bersyukur banget kita ketemu, dari sekian banyak orang di dunia ini ternyata aku dikasih kesempatan buat sayang sama kamu.</p><p>Semoga umur 26 ini jadi tahun yang baik banget buat kamu. Kalau nanti ada hari yang berat, jangan lupa kamu nggak sendiri. Ada aku yang mau dengerin, nemenin, dan ikut senang atas hal-hal kecil yang bikin kamu bahagia.</p><p>May we celebrate your special day together, today and for the rest of our lives.</p><div class="signature">from me, your lovee,<b>Hogan Sinurat</b></div></div><p class="small" style="margin-top:11px">Made with love, just for you ♡</p><button class="text-button" id="revisit" style="margin-top:10px">Lihat lagi kejutan kita</button></div>
+    <div class="scene"><h2>Happy Birthday, Yoyow! ✨</h2><div class="final-card"><span class="heart">💙</span><div class="note-label">A LITTLE LOVE LETTER · 04 JANUARI 2027</div><h3>Yohana Esterindah Simanjuntak</h3><p><span class="final-line" style="--i:0">Selamat ulang tahun, sayang. </span><span class="final-line" style="--i:1">Aku bersyukur banget kita ketemu, dari sekian banyak orang di dunia ini ternyata aku dikasih kesempatan buat sayang sama kamu.</span></p><p><span class="final-line" style="--i:2">Semoga umur 26 ini jadi tahun yang baik banget buat kamu. </span><span class="final-line" style="--i:3">Kalau nanti ada hari yang berat, jangan lupa kamu nggak sendiri. </span><span class="final-line" style="--i:4">Ada aku yang mau dengerin, nemenin, dan ikut senang atas hal-hal kecil yang bikin kamu bahagia.</span></p><p><span class="final-line" style="--i:5">May we celebrate your special day together, today and for the rest of our lives.</span></p><div class="signature">from me, your lovee,<b>Hogan Sinurat</b></div></div><p class="small" style="margin-top:11px">Made with love, just for you ♡</p><button class="text-button" id="revisit" style="margin-top:10px">Lihat lagi kejutan kita</button></div>
    </section>
   </main>
   <aside class="rail" id="railRight" aria-label="Foto Yohana"></aside>
  </div>
  <footer id="bottom"><button class="nav-back" id="back" aria-label="Halaman sebelumnya">← Back</button><span class="footer-note">Made with love, just for you</span><button class="music" id="music" aria-label="Musik">♫ Musik</button></footer>
  <div class="confetti" id="confetti" aria-hidden="true"></div>
+ <div class="wish-modal" id="wishConfirm" role="dialog" aria-modal="true" aria-label="Konfirmasi wish ulang tahun" hidden><button class="wish-modal-card" type="button" id="confirmCandle"><span class="modal-heart">💙</span><strong>Sudah berdoa dan buat wish, sayang?</strong><span class="modal-copy">Kalau sudah, klik lagi box ini untuk matiin lilinnya yaaa sayang.</span><span class="modal-cta">Aku sudah berdoa, sayang ♡</span></button></div>
 </div>
 <script>
 (function(){
 'use strict';
 const $=id=>document.getElementById(id),all=(s,el=document)=>Array.from(el.querySelectorAll(s));
-const STAGES=["login","envelope","welcome","calendar","whisk","letter","catch","memory","question","gift","gallery","wishes","cake","final"];
-const NAMES=["","", "Welcome","Birthday","Whisk the Coffee","A wish from me","Catch the Coffee Beans","Coffee & Sweet Memories","Unlock gift","Birthday ticket","Momen kita","Wishes in a Bottle","Birthday cake","A letter from Hogan"];
+const STAGES=["login","envelope","welcome","calendar","whisk","letter","catch","memory","question","gift","gallery","gallery2","wishes","cake","final"];
+const NAMES=["","", "Welcome","Birthday","Whisk the Coffee","A wish from me","Catch the Coffee Beans","Coffee & Sweet Memories","Unlock gift","Birthday gift","Momen kita Jan–Jun","Momen kita Jul–Des","Wishes in a Bottle","Birthday cake","A letter from Hogan"];
 let current=0,unlocked=0,fitPending=0,navDots=[],musicPlayed=false;
 function fit(){
  const slide=$(STAGES[current]),stage=$("stage");
@@ -160,6 +297,7 @@ function go(index,backward=false){
  if(index<0||index>=STAGES.length)return;
  if(STAGES[current]==="whisk"&&STAGES[index]!=="whisk")stopWhisk();
  if(STAGES[current]==="catch"&&STAGES[index]!=="catch")stopCatch();
+ if(STAGES[index]!=="cake")$("wishConfirm").hidden=true;
  current=index;unlocked=Math.max(unlocked,index);
  all(".slide").forEach((s,i)=>{s.classList.toggle("active",i===index);s.setAttribute("aria-hidden",i===index?"false":"true")});
  $("app").classList.toggle("private",current<2);
@@ -173,7 +311,8 @@ STAGES.slice(2).forEach((id,i)=>{const b=document.createElement("button");b.clas
 $("back").onclick=()=>{if(current>2)go(current-1,true)};
 all(".next").forEach(b=>b.onclick=()=>{if(!b.hidden&&!b.disabled)go(current+1)});
 $("revisit").onclick=()=>go(2,true);
-for(let i=0;i<27;i++){const a=document.createElement("i");a.className="star";a.style.cssText="left:"+Math.random()*100+"%;top:"+Math.random()*100+"%;--s:"+(2+Math.random()*4)+"px;--o:"+(0.12+Math.random()*.38)+";--t:"+(7+Math.random()*11)+"s;--d:"+(-Math.random()*6)+"s";$("stars").appendChild(a)}
+for(let i=0;i<42;i++){const a=document.createElement("i");a.className="star";a.style.cssText="left:"+Math.random()*100+"%;top:"+Math.random()*100+"%;--s:"+(2+Math.random()*4)+"px;--o:"+(0.12+Math.random()*.38)+";--t:"+(7+Math.random()*11)+"s;--d:"+(-Math.random()*6)+"s";$("stars").appendChild(a)}
+for(let i=0;i<11;i++){const h=document.createElement("span");h.className="sky-heart";h.textContent=i%3===0?"✦":"♡";h.style.cssText="--x:"+Math.random()*100+"%;--s:"+(12+Math.random()*15)+"px;--dur:"+(13+Math.random()*12)+"s;--delay:"+(-Math.random()*23)+"s;--drift:"+(-60+Math.random()*120)+"px";$("stars").appendChild(h)}
 function burst(){const box=$("confetti");box.innerHTML="";for(let i=0;i<38;i++){const a=document.createElement("i");a.style.cssText="--x:"+Math.random()*100+"%;--color:"+["#9ccfff","#dfefff","#f5bdd7","#ffd794"][i%4]+";--d:"+(2.7+Math.random()*2)+"s;--delay:"+Math.random()*.9+"s;--drift:"+(-40+Math.random()*80)+"px";box.appendChild(a)}setTimeout(()=>box.replaceChildren(),6000)}
 // PIN uses the recipient's full birthdate, DDMMYYYY. This is a surprise mechanism, not backend authentication.
 const PIN="04012001";let pin="",pinBusy=false;
@@ -206,7 +345,7 @@ function makePhoto(path,label,placeholder){
  const photo=document.createElement("div");photo.className="photo";const im=document.createElement("img");im.alt=label;im.dataset.photo=path;im.hidden=true;const ph=document.createElement("span");ph.className="placeholder";ph.textContent=placeholder;photo.append(im,ph);return photo;
 }
 SIDE_PHOTOS.forEach((f,i)=>{const el=document.createElement("figure");el.className="polaroid";el.style.setProperty("--r",[ -7,5,-4,6,-5,4][i]+"deg");el.appendChild(makePhoto("photos/"+f,"Foto Yohana "+(i+1),"♡"));$(i<3?"railLeft":"railRight").appendChild(el)});
-MONTHS.forEach((m,i)=>{const el=document.createElement("figure");el.className="month-photo";el.style.setProperty("--tilt",(i%2?-1.3:1.3)+"deg");el.appendChild(makePhoto("photos/"+MONTH_FILES[i],m+" memory","♡"));const c=document.createElement("figcaption");c.textContent=m;el.appendChild(c);$("galleryPhotos").appendChild(el)});
+MONTHS.forEach((m,i)=>{const el=document.createElement("figure");el.className="month-photo";el.style.setProperty("--tilt",(i%2?-1.3:1.3)+"deg");el.style.setProperty("--i",i%6);el.appendChild(makePhoto("photos/"+MONTH_FILES[i],m+" memory","♡"));const c=document.createElement("figcaption");c.textContent=m;el.appendChild(c);$(i<6?"galleryPhotos":"galleryPhotos2").appendChild(el)});
 all("img[data-photo]").forEach(im=>{const ph=im.parentElement.querySelector(".placeholder");im.addEventListener("load",()=>{im.hidden=false;if(ph)ph.hidden=true;queueFit()});im.addEventListener("error",()=>{im.hidden=true;if(ph)ph.hidden=false});im.src=im.dataset.photo});
 // January 2027 calendar.
 "SMTWTFS".split("").forEach(x=>{const b=document.createElement("b");b.textContent=x;$("calGrid").appendChild(b)});for(let i=0;i<5;i++)$("calGrid").appendChild(document.createElement("span"));for(let i=1;i<=31;i++){const c=document.createElement("span");c.textContent=i;if(i===4)c.className="bd";$("calGrid").appendChild(c)}
@@ -219,7 +358,10 @@ function whiskPaint(seconds){
  $("whiskStatus").textContent=pct+"% larut · "+Math.max(0,seconds)+" detik";
 }
 function startWhisk(){clearTimeout(whiskAuto);clearInterval(whiskTimer);whiskRunning=true;whiskDone=false;whiskCount=0;whiskDeadline=Date.now()+10000;$("whiskStart").hidden=true;$("whiskNext").hidden=true;whiskPaint(10);queueFit();whiskTimer=setInterval(()=>{const time=Math.max(0,Math.ceil((whiskDeadline-Date.now())/1000));if(!time){clearInterval(whiskTimer);whiskRunning=false;$("whiskStatus").textContent="Waktunya habis, coba lagi yaa sayang.";$("whiskStart").textContent="Coba lagi";$("whiskStart").hidden=false;queueFit()}else whiskPaint(time)},100)}
-function tapWhisk(){if(STAGES[current]!=="whisk"||whiskDone)return;if(!whiskRunning)startWhisk();if(Date.now()>=whiskDeadline)return;whiskCount++;const cup=$("whiskCup");cup.classList.remove("stir");void cup.offsetWidth;cup.classList.add("stir");whiskPaint(Math.ceil((whiskDeadline-Date.now())/1000));if(whiskCount>=20){clearInterval(whiskTimer);whiskRunning=false;whiskDone=true;$("whiskStatus").textContent="100% larut! Kopinya manis karena kamu ☕";$("whiskNext").hidden=false;queueFit();whiskAuto=setTimeout(()=>{if(STAGES[current]==="whisk")go(current+1)},1050)}}
+function whiskSplash(cup){
+ for(let k=0;k<3;k++){const a=document.createElement("i");a.className="whisk-splash";a.style.cssText="--x:"+(40+Math.random()*25)+"%;--y:"+(49+Math.random()*9)+"%;--dx:"+(-43+Math.random()*86)+"px;--dy:"+(-22-Math.random()*31)+"px";cup.appendChild(a);setTimeout(()=>a.remove(),550)}
+}
+function tapWhisk(){if(STAGES[current]!=="whisk"||whiskDone)return;if(!whiskRunning)startWhisk();if(Date.now()>=whiskDeadline)return;whiskCount++;const cup=$("whiskCup");cup.classList.remove("stir");void cup.offsetWidth;cup.classList.add("stir");whiskSplash(cup);whiskPaint(Math.ceil((whiskDeadline-Date.now())/1000));if(whiskCount>=20){clearInterval(whiskTimer);whiskRunning=false;whiskDone=true;$("whiskStatus").textContent="100% larut! Kopinya manis karena kamu ☕";$("whiskNext").hidden=false;queueFit();whiskAuto=setTimeout(()=>{if(STAGES[current]==="whisk")go(current+1)},1050)}}
 function stopWhisk(){clearTimeout(whiskAuto);clearInterval(whiskTimer);if(whiskRunning){whiskRunning=false;$("whiskStart").textContent="Mulai lagi";$("whiskStart").hidden=false;$("whiskStatus").textContent="Siap mengaduk lagi?"}}
 $("whiskStart").onclick=startWhisk;$("whiskCup").onclick=tapWhisk;
 document.addEventListener("keydown",e=>{if(STAGES[current]==="whisk"&&e.code==="Space"&&!e.repeat&&e.target.tagName!=="BUTTON"){e.preventDefault();tapWhisk()}});
@@ -236,12 +378,17 @@ function clearCatch(){cancelAnimationFrame(catchRaf);catchPlaying=false;keys={le
 function stopCatch(){if(catchPlaying){clearCatch();$("catchOverlay").hidden=false;$("catchTitle").textContent="Siap main lagi?";$("catchDesc").textContent="Bisa mulai putaran baru kapan saja.";$("catchStart").textContent="Main lagi"}}
 function finishCatch(win){clearCatch();if(win){catchWon=true;$("catchGame").hidden=true;$("catchWin").hidden=false;burst();queueFit()}else{$("catchOverlay").hidden=false;$("catchTitle").textContent="Waktunya habis!";$("catchDesc").textContent="Kamu dapat "+catchScore+" biji kopi. Coba lagi yaa!";$("catchStart").textContent="Coba lagi";queueFit()}}
 function spawnBean(){const x=.07+Math.random()*.86,good=Math.random()>.16,el=document.createElement("span");el.className="falling";if(good){const b=document.createElement("span");b.className="coffee-bean";el.appendChild(b)}else el.textContent="🪨";el.setAttribute("aria-hidden","true");arena.appendChild(el);catchItems.push({el,x,y:-33,good,speed:102+Math.random()*45})}
+function catchEffect(good,x){
+ const fx=document.createElement("span");fx.className="catch-fx"+(good?"":" bad");fx.textContent=good?"+1 ☕":"−1";fx.style.left=(x*100)+"%";fx.style.bottom="43px";arena.appendChild(fx);setTimeout(()=>fx.remove(),580);
+ basket.classList.remove("caught");void basket.offsetWidth;basket.classList.add("caught");
+ const counter=$("catchScore");counter.classList.remove("bump");void counter.offsetWidth;counter.classList.add("bump");
+}
 function catchTick(now){if(!catchPlaying)return;const dt=Math.min(.06,Math.max(0,now-lastTime)/1000);lastTime=now;const left=Math.max(0,Math.ceil(45-(now-catchStartTime)/1000));$("catchTime").textContent=left+"s";if(left===0){finishCatch(false);return}
  if(keys.left!==keys.right)updateBasket(catchX+(keys.left?-1:1)*dt*1.05);
  if(now-lastSpawn>=400){lastSpawn=now;spawnBean()}
  const w=arena.clientWidth,h=arena.clientHeight;
  for(let i=catchItems.length-1;i>=0;i--){const a=catchItems[i];a.y+=a.speed*dt;a.el.style.transform="translate("+(a.x*w-15)+"px,"+a.y+"px)";
- if(a.y>=h-60&&a.y<=h-9&&Math.abs((a.x-catchX)*w)<43){catchScore=Math.max(0,catchScore+(a.good?1:-1));$("catchScore").textContent=catchScore+" / 26";a.el.remove();catchItems.splice(i,1);if(catchScore>=26){finishCatch(true);return}}
+ if(a.y>=h-60&&a.y<=h-9&&Math.abs((a.x-catchX)*w)<43){catchScore=Math.max(0,catchScore+(a.good?1:-1));$("catchScore").textContent=catchScore+" / 26";catchEffect(a.good,a.x);a.el.remove();catchItems.splice(i,1);if(catchScore>=26){finishCatch(true);return}}
  else if(a.y>h){a.el.remove();catchItems.splice(i,1)}
  }
  catchRaf=requestAnimationFrame(catchTick)
@@ -250,15 +397,14 @@ $("catchStart").onclick=()=>{clearCatch();catchScore=0;updateBasket(.5);$("catch
 // Six matching pairs.
 const symbols=[["☕","Coffee"],["🍪","Cookie"],["💙","Love"],["🎂","Cake"],["🌷","Flower"],["🎁","Gift"]];
 let revealed=[],matched=0,moves=0,memoryBusy=false,memoryRound=0,memoryWon=false;
-function memoryReset(){memoryRound++;revealed=[];matched=0;moves=0;memoryBusy=false;memoryWon=false;$("memoryNext").hidden=true;$("memoryMessage").textContent="Cari yang cocok, sayang ♡";$("memoryCount").textContent="0 / 6 pasangan · 0 percobaan";
+function memoryReset(){memoryRound++;revealed=[];matched=0;moves=0;memoryBusy=false;memoryWon=false;$("memoryNext").hidden=true;$("memoryResult").hidden=true;$("memoryGrid").hidden=false;$("memoryMessage").hidden=false;$("memoryReset").hidden=false;$("memoryCount").hidden=false;$("memoryMessage").textContent="Cari yang cocok, sayang ♡";$("memoryCount").textContent="0 / 6 pasangan · 0 percobaan";
  const cards=symbols.concat(symbols);for(let i=cards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]]}
  $("memoryGrid").replaceChildren();cards.forEach(([symbol,label],i)=>{const b=document.createElement("button");b.className="memory-card";b.type="button";b.setAttribute("aria-label","Kartu "+(i+1));b.innerHTML='<span class="back">♡</span><span class="front">'+symbol+'<small>'+label+'</small></span>';b.onclick=()=>{if(memoryBusy||b.classList.contains("open")||b.classList.contains("matched"))return;b.classList.add("open");b.setAttribute("aria-label",label);revealed.push({b,label,i});if(revealed.length<2)return;moves++;const [a,c]=revealed;const round=memoryRound;
- if(a.label===c.label){[a,c].forEach(x=>{x.b.classList.remove("open");x.b.classList.add("matched");x.b.disabled=true});matched++;revealed=[];$("memoryCount").textContent=matched+" / 6 pasangan · "+moves+" percobaan";if(matched===6){memoryWon=true;$("memoryMessage").textContent="semua pasangannya ketemu! seperti kita yang tidak nyangka bisa bertemu yaa sayang."; $("memoryNext").hidden=false;burst();queueFit()}else $("memoryMessage").textContent="Yeay, ketemu satu pasangan lagi!";}
+ if(a.label===c.label){[a,c].forEach(x=>{x.b.classList.remove("open");x.b.classList.add("matched","match-flash");x.b.disabled=true});matched++;revealed=[];$("memoryCount").textContent=matched+" / 6 pasangan · "+moves+" percobaan";if(matched===6){memoryWon=true;$("memoryMessage").textContent="Semua pasangannya ketemu! Seperti kita yang tidak nyangka bisa bertemu yaa sayang.";const finishedRound=memoryRound;setTimeout(()=>{if(finishedRound!==memoryRound)return;$("memoryGrid").hidden=true;$("memoryMessage").hidden=true;$("memoryReset").hidden=true;$("memoryCount").hidden=true;$("memoryResult").hidden=false;$("memoryNext").hidden=false;if(STAGES[current]==="memory")burst();queueFit()},480)}else $("memoryMessage").textContent="Yeay, ketemu satu pasangan lagi!";}
  else{memoryBusy=true;$("memoryCount").textContent=matched+" / 6 pasangan · "+moves+" percobaan";$("memoryMessage").textContent="Belum cocok, coba lagi yaa.";setTimeout(()=>{if(round!==memoryRound)return;[a,c].forEach(x=>{x.b.classList.remove("open");x.b.setAttribute("aria-label","Kartu "+(x.i+1))});revealed=[];memoryBusy=false},690)}
  };$("memoryGrid").appendChild(b)});queueFit()}
 $("memoryReset").onclick=memoryReset;memoryReset();
 $("questionForm").addEventListener("submit",e=>{e.preventDefault();let a=$("answer").value.toLowerCase().trim().replace(/[^a-z ]/g,"").replace(/\s+/g," ");if(["hogan","hogan sinurat","hogan da costa sinurat","hogan da costa"].includes(a)){$("answerStatus").textContent="Hehe, betul. Aku, sayang 💙";$("answer").disabled=true;$("questionForm").querySelector("button").disabled=true;$("questionNext").hidden=false;queueFit()}else $("answerStatus").textContent="Hmm, coba pikir lagi, yang sayang banget sama kamu."});
-$("giftButton").onclick=()=>{$("giftButton").classList.add("open");$("giftButton").textContent="💌";$("giftMessage").hidden=false;$("giftNext").hidden=false;burst();queueFit()};
 // Original nine wish topics, rewritten in natural Indonesian as Hogan's voice.
 const W=[
  ["💼","Kerjaan & karier","Semoga kerjaanmu makin lancar ya, sayang. Aku tahu kamu sering berusaha lebih dari yang orang lihat. Semoga capekmu ada hasilnya, kamu ketemu orang-orang yang menghargai kamu, dan kalau lagi berat, inget ada aku yang bangga sama kamu.","#78aee8"],
@@ -268,12 +414,19 @@ const W=[
  ["⭐","Mimpi kamu","Semoga satu-satu hal yang kamu pengenin mulai terwujud. Yang belum kesampaian, pelan-pelan aja ya. Aku yakin kamu bisa, dan aku mau jadi orang yang ikut tepuk tangan paling kenceng buat kamu.","#bea8e1"],
  ["🏡","Keluarga","Semoga orang-orang yang kamu sayang selalu sehat dan diberi kebahagiaan. Semoga rumah selalu jadi tempat yang bikin kamu merasa aman dan disayang, bukan tempat kamu harus selalu kuat.","#dbac88"],
  ["☕","Teman-teman","Semoga kamu selalu dikelilingi orang yang tulus, yang bikin kamu nyaman jadi diri sendiri, yang ikut bahagia pas kamu berhasil dan tetap ada waktu kamu butuh ditemenin.","#84c8dd"],
- ["🌿","Hati yang tenang","Semoga tahun ini kamu nggak terlalu banyak overthinking yaa. Kalau ada yang bikin pikiranmu penuh, cerita ke aku. Nggak harus cari jalan keluar sendiri terus. Pelan-pelan, kita cari tenangnya bareng.","#a6c8a8"],
+ ["💸","Rich & kekayaan","Semoga Yoyow makin kaya raya, sesuai cita-cita yang tiap kali kamu bilang itu yaa 😂 Semoga saldo rekening makin gendut, dompet nggak pernah kurus, bisa checkout tanpa mikir tujuh kali, dan uangnya nggak habis cuma buat jajan kopi. Aamiin paling kenceng buat calon sultan kesayanganku! 🤣💙","#9ecba2"],
  ["🌟","Hal-hal baik","Semoga umur 26 ini banyak kejutan baiknya, sayang. Semoga yang kamu tunggu-tunggu datang, yang bikin sedih pelan-pelan hilang, dan kamu makin percaya kalau kamu pantas dapat banyak hal baik.","#eaa3b9"]
 ];
 let opened=new Set();
-W.forEach(([icon,title,copy,color],i)=>{const b=document.createElement("button");b.type="button";b.className="choc";b.style.setProperty("--wrap",color);b.style.setProperty("--angle",[-8,6,-4,7,-7,5,-4,5,-6][i]+"deg");b.textContent=icon;b.setAttribute("aria-label","Buka cokelat "+title);b.onclick=()=>{opened.add(i);all(".choc").forEach(c=>c.classList.remove("selected"));b.classList.add("open","selected");$("wishTitle").textContent=icon+" "+title;$("wishText").textContent=copy;$("wishCount").textContent=opened.size+" / 9 cokelat dibuka";const card=$("wishCard");card.classList.remove("pop");void card.offsetWidth;card.classList.add("pop");if(opened.size===9)$("wishNext").hidden=false;queueFit()};$("chocolates").appendChild(b)});
-$("cakeButton").onclick=()=>{if($("cakeButton").classList.contains("off"))return;$("cakeButton").classList.add("off");$("cakeText").textContent="Semoga semua wish-mu terkabul, sayang. Aamiin 💙";$("cakeNext").hidden=false;burst();queueFit()};
+const reactions=["Satu doa buat calon bos besar aku nih 😆","Ini bukan vitamin, tapi doanya semoga manjur 💙","Cokelat yang ini rasa sayang sama kamu, hehe 🥰","Nah, ini wajib diminum bareng tawa kamu 😂","Aamiin, nanti kalau mimpinya kejadian jangan lupa traktir aku yaa 🤭","Satu buat keluarga kesayanganmu juga 💙","Cokelatnya buat kamu, jangan dibagi ke pacar lain yaa 😆","Waduh, doa calon sultan nih! 🤣💸","Doa premium khusus pacarku yang satu ini ✨"];
+function jarBurst(button){const r=button.getBoundingClientRect(),j=button.closest(".jar");if(!j)return;const jr=j.getBoundingClientRect();for(let k=0;k<3;k++){const h=document.createElement("span");h.className="jar-heart";h.textContent=k===1?"✦":"♡";h.style.cssText="--x:"+((r.left+r.width/2-jr.left)/jr.width*100)+"%;--y:"+((r.top+r.height/2-jr.top)/jr.height*100)+"%;--dx:"+(-27+Math.random()*54)+"px";j.appendChild(h);setTimeout(()=>h.remove(),800)}}
+W.forEach(([icon,title,copy,color],i)=>{const b=document.createElement("button");b.type="button";b.className="choc";b.style.setProperty("--wrap",color);b.style.setProperty("--angle",[-8,6,-4,7,-7,5,-4,5,-6][i]+"deg");b.style.setProperty("--i",i);b.textContent=icon;const sp=document.createElement("span");sp.className="wrapper-spark";sp.textContent="✦";sp.setAttribute("aria-hidden","true");b.appendChild(sp);b.setAttribute("aria-label","Buka cokelat "+title);
+ b.onclick=()=>{const first=!opened.has(i);opened.add(i);all(".choc").forEach(c=>c.classList.remove("selected"));b.classList.add("open","selected");$("wishTitle").textContent=icon+" "+title;$("wishText").textContent=copy;$("wishCount").textContent=opened.size+" / 9 cokelat dibuka";$("wishReaction").textContent=first?reactions[i]:"Hehe, doanya boleh dibaca lagi. Aku aamiin-in terus buat kamu 💙";const card=$("wishCard");card.classList.remove("pop");void card.offsetWidth;card.classList.add("pop");jarBurst(b);
+ const next=$("wishNext");next.textContent=opened.size===9?"Semua doanya udah kebuka! Yuk buat wish →":"Buka dulu semua cokelatnya yaa ("+opened.size+"/9)";if(opened.size===9){next.disabled=false;next.classList.add("ready");if(first){$("wishReaction").textContent="Yeay, habis semua! Semoga semua doaku buat kamu dikabulin yaa sayang 💙";burst()}}queueFit()};$("chocolates").appendChild(b)});
+function closeWishConfirm(){$("wishConfirm").hidden=true}
+$("cakeButton").onclick=()=>{if($("cakeButton").classList.contains("off"))return;$("wishConfirm").hidden=false;$("confirmCandle").focus()};
+$("confirmCandle").onclick=()=>{closeWishConfirm();if($("cakeButton").classList.contains("off"))return;$("cakeButton").classList.add("off");$("cakeText").textContent="Semoga semua wish-mu terkabul, sayang. Aamiin 💙";$("cakeNext").hidden=false;burst();queueFit()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("wishConfirm").hidden)closeWishConfirm()});
 go(0);
 })();
 </script>
