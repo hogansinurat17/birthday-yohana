@@ -386,6 +386,134 @@ body{background:radial-gradient(ellipse at 50% -5%,#324d82 0%,#182d51 42%,#101f3
 }
 @media(prefers-reduced-motion:reduce){.album-page .chapter-appear{animation:none}.memory-card{transition:none}}
 
+
+/* Blue midnight experience — one continuous background, with original photographic scrapbook accents. */
+:root{--midnight:#08162d;--bluehalo:#234974;--lightblue:#abd1ff;--pale:#eaf4ff}
+html{min-height:100%;background:#08162d}
+body{background:radial-gradient(ellipse at 50% 10%,#284d77 0%,#163151 38%,#0b1c34 73%,#08162d 100%);color:#edf5ff;background-attachment:fixed}
+#main{min-height:100svh;position:relative;isolation:isolate}
+#main:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 20% 17%,#9fc6ff38 0 3px,transparent 5px),radial-gradient(circle at 66% 20%,#a1c8ff26 0 5px,transparent 9px),radial-gradient(circle at 39% 72%,#b0d6ff28 0 3px,transparent 7px),radial-gradient(circle at 85% 64%,#b0c6ff28 0 5px,transparent 10px),radial-gradient(circle at 11% 80%,#a2c6ff35 0 4px,transparent 9px);animation:midnightFloat 12s ease-in-out infinite alternate}
+@keyframes midnightFloat{to{transform:translateY(-30px) scale(1.03);opacity:.55}}
+.album{max-width:1500px;padding:22px 30px 24px;min-height:100svh}
+.album-head{display:grid;grid-template-columns:1fr auto 1fr;max-width:none;margin:0 auto 12px;position:relative;z-index:3}
+.album-brand{color:#b5cae8;font-size:.8rem;opacity:.88}
+.album-brand span{width:28px;height:28px;font-size:16px;border-radius:50%;background:#5684b833;box-shadow:none}
+.album-brand b{font-size:.85rem;font-weight:600}
+.album-step{justify-self:end;color:#b1c9e6}
+.album-progress{gap:6px}.album-progress button{width:7px;height:7px;border:0;background:#91b3d55c}.album-progress button.active{width:22px;background:#c9e3ff}.album-progress button.visited{background:#a3caff}
+.album-layout{grid-template-columns:minmax(94px,142px) minmax(0,880px) minmax(94px,142px);gap:clamp(18px,4vw,56px);align-items:center;min-height:calc(100svh - 90px)}
+.album-rail{position:relative;top:0;align-self:center;gap:clamp(20px,5vh,42px);padding:18px 0}
+.album-photo{background:#f9fbff;padding:7px 7px 6px;border-radius:3px;box-shadow:0 14px 28px #0005;max-width:132px;margin:auto;width:100%}
+.album-photo:before{display:none}.album-photo figcaption{color:#586c86;font-size:.65rem}
+.album-page{border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+.album-page .sec{background:transparent!important;min-height:0;padding:30px 12px;color:#edf5ff;overflow:visible}
+.album-page .sec:before,.album-page .cld,.album-page .bunt{display:none!important}
+.album-page .sec .w{max-width:100%}
+.album-page .intro-sec{min-height:0}
+.album-page .intro-sec .w{max-width:640px}
+.intro-content .pw{width:152px;height:152px;margin:28px auto 31px}
+.intro-content .big{font-size:clamp(2rem,4.3vw,3.55rem);color:#f0f7ff;line-height:1.1}
+.intro-content .big .bl{color:#b4d7ff}
+.intro-from{font-size:1rem;color:#bacfe8;margin:11px 0 22px}
+.album-page .ttl,.album-page .big{color:#edf5ff;text-shadow:0 3px 24px #112d5b60}
+.album-page .ttl{font-size:clamp(1.65rem,3.2vw,2.5rem);font-weight:700}
+.album-page .sub{color:#cadcf1;opacity:1;font-size:.98rem;margin:9px auto 20px;line-height:1.5}
+.album-page .cl{color:#dcecff}
+.album-page .nxt,.album-page .game-action,.album-page .openbox{background:linear-gradient(180deg,#b4d7ff,#7dace9);color:#122b51;border:1px solid #c8e4ff;border-radius:999px;box-shadow:0 7px 20px #0c234c66;font-size:.95rem;padding:11px 24px;max-width:100%}
+.album-page .nxt.wait{color:#9eb6d1;background:#193754;border:1px solid #547596;box-shadow:none}
+.album-page .nxt.wait:hover{cursor:default}
+.album-page .nw{margin-top:20px}
+.album-back{border:0;color:#9bb5d5;background:transparent;padding:6px 0;font-size:.82rem}
+.album-bottom{justify-content:center;margin-top:5px}
+.album-page .s1g{display:grid;grid-template-columns:minmax(200px,.8fr) minmax(0,1fr);gap:27px;align-items:center}
+.album-page .s1 .rt{margin-top:0}
+.album-page .s1 .wish{color:#25466c;background:#f5f9ff repeating-linear-gradient(transparent 0 30px,#e2ebfb 30px 32px);box-shadow:0 8px 30px #06183066}
+.album-page .cal2{color:#22477b}
+.album-page .s2 .grid{max-width:640px;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.album-page .pl{padding:6px 6px 4px;box-shadow:0 7px 18px #06142d70;rotate:-1.5deg}
+.album-page .pl b{color:#496580}
+.album-page .s3 .w{max-width:560px}
+.album-page .wc{background:#f4f9ff;color:#244772;border-color:#b3d2ff;box-shadow:0 5px 20px #091c4266}
+.album-page .wc h4{color:#244772}
+.album-page .s4 .w{max-width:600px}
+.album-page .s4 .bday .hb{text-shadow:0 4px 0 #133156,0 10px 30px #06142d}
+.album-page .s4 .fin{color:#b4d0ee}
+.album-page .wishp{color:#e6efff}
+.game-sec .w{max-width:640px!important}
+.game-card{background:transparent;border:0;box-shadow:none;padding:0;max-width:590px;margin:0 auto}
+.game-toolbar{margin:0 0 8px;gap:10px}
+.game-stat{background:#122d4c;color:#d8eaff;border:1px solid #7da9da44;padding:6px 12px}
+.game-stat b{color:#fff}
+.matcha-field{height:clamp(220px,44vh,330px);border-radius:16px;background:linear-gradient(160deg,#254a72c9,#132e51e0);border:1px solid #8eb8e77d;box-shadow:inset 0 0 32px #10244177}
+.matcha-field:before{opacity:.3}
+.field-message{background:#122a48b3;color:#ebf5ff}.field-message small{color:#c3d9f5}
+.game-arrow{background:#25496e;border:1px solid #81a8d766;color:#e5f0ff}
+.game-hint,.game-status{color:#c1d5ef}
+.catcher{bottom:12px;display:grid;place-items:center;width:66px;height:39px}
+.catch-cup{display:flex;align-items:center;justify-content:center;gap:4px;position:relative;width:52px;height:34px;border:2px solid #c2dfff;border-radius:7px 7px 14px 14px;background:linear-gradient(#eaf5ff 0 55%,#a6c9f0 55%);color:#34547e;box-shadow:0 2px 12px #05152e88}
+.catch-cup:after{content:"";position:absolute;right:-13px;top:5px;width:12px;height:16px;border:3px solid #c2dfff;border-left:0;border-radius:0 10px 10px 0}
+.catch-cup i{width:4px;height:5px;border-radius:50%;background:#34547e}.catch-cup b{font-size:15px}
+.memory-grid{max-width:370px;gap:10px}
+.memory-card{font-size:clamp(1.2rem,4.5vw,2rem);background:linear-gradient(150deg,#6f9fda,#3e70aa);border:1px solid #a0c7f0;box-shadow:0 4px 0 #173d66;border-radius:12px}
+.memory-card.flipped,.memory-card.matched{background:#ecf4ff;color:#254d80;box-shadow:0 4px 0 #91b4de}
+.memory-card.matched{background:#c5dfff;box-shadow:0 4px 0 #6e9bd3}
+.memory-restart{color:#b6cff2}
+.whisk-zone{max-width:430px;margin:auto;text-align:center}
+.whisk-illustration{position:relative;display:block;width:240px;height:182px;margin:0 auto 12px;border:0;background:transparent;cursor:pointer;touch-action:manipulation}
+.whisk-illustration:focus-visible{outline:2px solid #b9dcff;border-radius:18px;outline-offset:5px}
+.whisk-bowl{position:absolute;bottom:7px;left:23px;width:194px;height:84px;border-radius:12px 12px 76px 76px;background:#b8d9ff38;border:2px solid #b5d8f8;overflow:hidden;box-shadow:0 10px 25px #06152b99}
+.whisk-bowl:before{content:"";position:absolute;width:100%;height:15px;left:0;top:0;border-radius:50%;background:#e1f0ff44;z-index:2}
+.whisk-liquid{position:absolute;inset:16px 0 0;background:linear-gradient(170deg,#a4caff,#709cda);border-top:4px solid #eff7ffb3;border-radius:50% 50% 15px 15px;transition:inset .2s}
+.whisk-face{position:absolute;inset:34px 0 10px;display:flex;align-items:center;justify-content:center;gap:9px;color:#123858;font-size:21px}
+.whisk-face i{height:8px;width:7px;border-radius:50%;background:#25415f}
+.whisk-tool{position:absolute;left:105px;top:3px;width:28px;height:115px;background:linear-gradient(90deg,#d5e6ff,#f5fbff,#9bbcdf);border:1px solid #e4f1ff;border-radius:9px;transform:rotate(12deg);transform-origin:50% 65%;z-index:3;box-shadow:0 3px 6px #173e6799}
+.whisk-tool i{position:absolute;bottom:0;left:-13px;width:52px;height:58px;border:3px solid #dceeff;border-radius:50% 50% 38% 38%;background:repeating-linear-gradient(90deg,transparent 0 8px,#dceeff 9px 11px);box-shadow:0 3px 8px #1c466c44}
+.whisk-illustration.stir .whisk-tool{animation:stir .16s ease-in-out}
+@keyframes stir{50%{transform:rotate(-16deg) translateX(-6px)}}
+.whisk-spark{position:absolute;right:12px;top:37px;color:#b9daff;font-size:26px;animation:bob 3s infinite}
+.whisk-progress{height:12px;border-radius:99px;overflow:hidden;background:#14314c;border:1px solid #759bc466}
+.whisk-progress div{width:0;height:100%;background:linear-gradient(90deg,#7fb1f5,#e1f1ff);border-radius:inherit;transition:width .12s}
+.whisk-zone .game-status{margin:12px 0}
+.question-lock{font-size:3rem;animation:bob 3s infinite;margin-bottom:17px}
+.question-form{display:flex;max-width:460px;margin:20px auto 12px;gap:9px;align-items:center}
+.question-form input{min-width:0;flex:1;background:#163452;color:#eff7ff;border:1px solid #8db6df88;border-radius:99px;padding:12px 18px;font:inherit;font-size:1rem;outline:none}
+.question-form input:focus{border-color:#c9e5ff;box-shadow:0 0 0 3px #95c4ff44}
+.question-form input::placeholder{color:#96afcd}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.gift-ticket{display:flex;max-width:640px;margin:25px auto 14px;background:#f2f7ff;color:#244566;border-radius:18px;overflow:hidden;box-shadow:0 18px 45px #061227aa;text-align:left}
+.ticket-main{padding:25px;flex:1;min-width:0}
+.ticket-date{font-size:.77rem;letter-spacing:.03em;color:#5c7999}
+.ticket-main h3{font-size:1.6rem;margin:7px 0;color:#234b7b}
+.ticket-main p{font-size:.92rem;color:#557392}
+.ticket-stub{width:32%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:18px 12px;border-left:2px dashed #a8bad1;color:#416792;background:#e7f0ff}
+.ticket-stub span{font-size:.63rem;letter-spacing:.06em}.ticket-stub small{font-size:.73rem}
+.ticket-stamp{display:grid;place-items:center;width:68px;height:68px;border:2px dashed #688bb9;border-radius:50%;font-size:2rem;transform:rotate(-9deg)}
+.ticket-gift{text-align:center}.ticket-gift .gwrap{margin:8px auto 0}.ticket-gift .gmsg{color:#244566}
+.lockbg,#env{background:radial-gradient(ellipse at 50% 22%,#284c77,#112a4c 55%,#08162d 100%)}
+#env .envt{color:#f0f7ff}#env .envh{color:#b5d7ff}#env .envps{color:#b0c6e5}
+@media(max-width:1050px){
+ .album-layout{grid-template-columns:minmax(76px,100px) minmax(0,750px) minmax(76px,100px);gap:17px}
+ .album-page .s1g{display:block}.album-page .s1 .rt{margin-top:20px}
+ .album-page .s2 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .album{padding:13px 14px 24px}
+ .album-head{grid-template-columns:1fr auto;gap:10px;margin-bottom:6px}
+ .album-progress{grid-row:2;grid-column:1/3;justify-self:center}
+ .album-step{grid-row:1;grid-column:2}
+ .album-layout{display:flex;flex-direction:column;justify-content:center;align-items:stretch;min-height:calc(100svh - 120px);gap:0}
+ .album-rail{display:none}
+ .album-page .sec{padding:20px 3px 24px}
+ .intro-content .pw{width:138px;height:138px;margin:34px auto 24px}
+ .album-page .s2 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+ .album-page .s1g{display:block}
+ .question-form{gap:6px}.question-form .game-action{padding:11px 14px}
+ .gift-ticket{flex-direction:column}.ticket-main{padding:20px;text-align:center}.ticket-stub{width:100%;flex-direction:row;flex-wrap:wrap;justify-content:center;border-left:0;border-top:2px dashed #a8bad1;padding:14px;gap:8px}
+ .ticket-stamp{width:44px;height:44px;font-size:1.3rem}
+ .matcha-field{height:clamp(220px,40vh,330px)}
+}
+@media(prefers-reduced-motion:reduce){#main:before,.whisk-spark,.question-lock{animation:none}}
+
 </style>
 </head>
 <body>
@@ -419,7 +547,7 @@ body{background:radial-gradient(ellipse at 50% -5%,#324d82 0%,#182d51 42%,#101f3
     <header class="album-head">
       <div class="album-brand"><span aria-hidden="true">💙</span><b>For Yoyow, with love</b></div>
       <nav class="album-progress" id="journeyDots" aria-label="Birthday journey"></nav>
-      <span class="album-step" id="journeyStep" aria-live="polite">1 / 6</span>
+      <span class="album-step" id="journeyStep" aria-live="polite">1 / 10</span>
     </header>
     <div class="album-layout">
       <aside class="album-rail" id="railLeft" aria-label="Photo memories"></aside>
@@ -427,19 +555,9 @@ body{background:radial-gradient(ellipse at 50% -5%,#324d82 0%,#182d51 42%,#101f3
         <div class="album-page">
 
 
-  <section class="sec s1" id="s1">
-    <svg width="0" height="0" style="position:absolute"><symbol id="cloud" viewBox="0 0 120 60"><path d="M25 52a18 18 0 0 1 2-36 25 25 0 0 1 48-4 20 20 0 0 1 22 12 16 16 0 0 1-2 28Z" fill="#fff"/></symbol></svg>
-    <svg class="cld" style="left:3%;top:7%" viewBox="0 0 120 60"><use href="#cloud"/></svg><svg class="cld" style="right:2%;top:30%;width:84px;animation-delay:-6s" viewBox="0 0 120 60"><use href="#cloud"/></svg>
-    
-    
-    <div class="w s1g">
-      <div class="lt">
-        <h1 class="big split late hidden" id="hl">Happyy level uppp,<br><span class="bl">Yoyowww :)</span></h1>
-        <div class="calw" id="calw">
-          <div class="cal2"><i class="rng r1"></i><i class="rng r2"></i><div class="ch2">January 2027</div><div class="cg2" id="cg2"></div></div>
-          <div class="cbub">This is your birthday!<small>(yes, I circled it for you)</small></div>
-        </div>
-        <div class="pw rv zoom hidden" id="pw">
+  <section class="sec intro-sec" id="s0">
+    <div class="w intro-content">
+        <div class="pw rv zoom" id="pw">
           <div class="pwi">
             <i class="sp2" style="right:-14px;top:12%;animation-delay:1.7s">✦</i><i class="sp2" style="left:-16px;top:34%;color:#fff;animation-delay:1.9s">✧</i><i class="sp2" style="right:-8px;bottom:14%;color:#fff;animation-delay:2.1s">✧</i><i class="sp2" style="left:2px;bottom:2%;font-size:1rem;animation-delay:2.3s">✦</i><i class="sp2" style="left:14%;top:-6%;animation-delay:2.5s;font-size:1rem">✦</i>
             <div class="bobble-head">
@@ -448,6 +566,25 @@ body{background:radial-gradient(ellipse at 50% -5%,#324d82 0%,#182d51 42%,#101f3
             </div>
           </div>
         </div>
+        <h1 class="big split" id="hl">Happyy level uppp,<br><span class="bl">Yoyowww :)</span></h1>
+      <p class="intro-from">A little birthday surprise, from Hogan 💙</p>
+      <button class="nxt" data-n="s1" style="--c:#8cb9ff;--c2:#4e7fc9">Start →</button>
+    </div>
+  </section>
+
+  <section class="sec s1 hidden" id="s1">
+    <svg width="0" height="0" style="position:absolute"><symbol id="cloud" viewBox="0 0 120 60"><path d="M25 52a18 18 0 0 1 2-36 25 25 0 0 1 48-4 20 20 0 0 1 22 12 16 16 0 0 1-2 28Z" fill="#fff"/></symbol></svg>
+    <svg class="cld" style="left:3%;top:7%" viewBox="0 0 120 60"><use href="#cloud"/></svg><svg class="cld" style="right:2%;top:30%;width:84px;animation-delay:-6s" viewBox="0 0 120 60"><use href="#cloud"/></svg>
+    
+    
+    <div class="w s1g">
+      <div class="lt">
+
+        <div class="calw" id="calw">
+          <div class="cal2"><i class="rng r1"></i><i class="rng r2"></i><div class="ch2">January 2027</div><div class="cg2" id="cg2"></div></div>
+          <div class="cbub">This is your birthday!<small>(yes, I circled it for you)</small></div>
+        </div>
+
 
         <button class="nxt lk" id="n1" data-n="s2" style="--c:#7a5fd0;--c2:#d3c8f7;margin-top:4px">Sayang, jangan lama-lama, klik disini untuk next!&nbsp;:)</button>
       </div>
@@ -462,8 +599,7 @@ body{background:radial-gradient(ellipse at 50% -5%,#324d82 0%,#182d51 42%,#101f3
         <svg class="bowo" viewBox="0 0 60 44" aria-hidden="true"><path d="M30 22L6 6V38Z" fill="#ff9fbf"/><path d="M30 22L54 6V38Z" fill="#ff9fbf"/><circle cx="30" cy="22" r="7" fill="#ff7aa2"/></svg>
         <i class="sp" style="right:26px;top:52px">✦</i><i class="sp" style="left:20px;bottom:58px;animation-delay:-2s">✧</i>
           </div>
-          <div class="gwrap"><button class="gift" id="gift" aria-label="Buka kado"><svg viewBox="0 0 90 90" aria-hidden="true"><rect x="12" y="36" width="66" height="44" rx="6" fill="#7fb0ff" stroke="#1d3a8a" stroke-width="3.5"/><rect x="7" y="25" width="76" height="18" rx="6" fill="#b7d7ff" stroke="#1d3a8a" stroke-width="3.5"/><rect x="38" y="25" width="14" height="55" fill="#ff9fbf" stroke="#1d3a8a" stroke-width="3.5"/><path d="M45 25C33 25 22 19 26 11C30 4 42 10 45 25Z" fill="#ff7aa2" stroke="#1d3a8a" stroke-width="3.5" stroke-linejoin="round"/><path d="M45 25C57 25 68 19 64 11C60 4 48 10 45 25Z" fill="#ff7aa2" stroke="#1d3a8a" stroke-width="3.5" stroke-linejoin="round"/></svg><span class="gl">Buka disini!</span></button>
-          <p class="gmsg hidden" id="gmsg">Kado sedang dalam perjalanan sayang, nanti yaa dibuka :)</p></div>
+
         </div>
       </div>
     </div>
@@ -477,20 +613,39 @@ body{background:radial-gradient(ellipse at 50% -5%,#324d82 0%,#182d51 42%,#101f3
       <h2 class="ttl split">Momen Kita Setahun Terakhir</h2>
       <p class="sub rv" style="--d:.3s">Selama kamu menjalani quarter life crisis, hehe.<br>Satu kenangan kecil untuk setiap bulan kita.</p>
       <div class="grid" id="grid"></div>
-      <div class="nw rv"><button class="nxt" data-n="sg1" style="--c:#c97a2a;--c2:#ffd2a0">Kenangannya manis, kan? Yuk lanjut, masih ada kejutan buat kamu&nbsp;:)</button></div>
+      <div class="nw rv"><button class="nxt" data-n="sw" style="--c:#c97a2a;--c2:#ffd2a0">Kenangannya manis, kan? Yuk lanjut, masih ada kejutan buat kamu&nbsp;:)</button></div>
     </div>
   </section>
 
 
+
+  <section class="sec game-sec hidden" id="sw">
+    <div class="w">
+      <h2 class="ttl">Whisk the Matcha 🍵</h2>
+      <p class="sub">Aduk matcha secepat mungkin! Klik mangkuk atau tekan Spasi sampai penuh.</p>
+      <div class="whisk-zone" id="whiskZone">
+        <button type="button" class="whisk-illustration" id="whiskBowl" aria-label="Aduk matcha">
+          <div class="whisk-tool" aria-hidden="true"><i></i></div>
+          <div class="whisk-bowl" aria-hidden="true"><div class="whisk-liquid"></div><div class="whisk-face"><i></i><b>ᴗ</b><i></i></div></div>
+          <span class="whisk-spark" aria-hidden="true">✦</span>
+        </button>
+        <div class="whisk-progress" role="progressbar" aria-label="Matcha berbusa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="whiskProgress"><div id="whiskFill"></div></div>
+        <p id="whiskStatus" class="game-status" aria-live="polite">0% berbusa · 10 detik</p>
+        <button type="button" class="game-action" id="whiskStart">Mulai mengaduk</button>
+      </div>
+      <div class="nw"><button class="nxt wait" id="whiskNext" data-n="sg1" aria-disabled="true" style="--c:#8cb9ff;--c2:#4e7fc9">Aduk dulu, sayang :)</button></div>
+    </div>
+  </section>
+
   <section class="sec game-sec hidden" id="sg1">
     <div class="w">
       <h2 class="ttl">Catch the Matcha 🍵</h2>
-      <p class="sub">Tangkap 12 matcha dalam 25 detik. Hati-hati, jangan sampai kena kopi ya, sayang!</p>
+      <p class="sub">Tangkap 26 matcha dan hati biru, satu untuk setiap tahunmu. Hindari biji kopi ya, sayang!</p>
       <div class="game-card">
-        <div class="game-toolbar"><span class="game-stat">Matcha <b id="matchaScore">0 / 12</b></span><span class="game-stat">Waktu <b id="matchaTime">25s</b></span></div>
+        <div class="game-toolbar"><span class="game-stat">Matcha <b id="matchaScore">0 / 26</b></span><span class="game-stat">Waktu <b id="matchaTime">45s</b></span></div>
         <div class="matcha-field" id="matchaField" tabindex="0" aria-label="Arena tangkap matcha">
-          <span class="catcher" id="catcher" aria-hidden="true">🧺</span>
-          <div class="field-message" id="matchaOverlay"><strong id="matchaTitle">Ready, sayang?</strong><small id="matchaSubtitle">Geser keranjang ke kiri atau ke kanan.</small><button type="button" class="game-action" id="matchaStart">Mulai game</button></div>
+          <span class="catcher" id="catcher" aria-hidden="true"><span class="catch-cup"><i></i><b>ᴗ</b><i></i></span></span>
+          <div class="field-message" id="matchaOverlay"><strong id="matchaTitle">Ready, sayang?</strong><small id="matchaSubtitle">Geser cangkir ke kiri atau ke kanan.</small><button type="button" class="game-action" id="matchaStart">Mulai game</button></div>
         </div>
         <div class="game-controls"><button class="game-arrow" type="button" id="moveLeft" aria-label="Geser kiri">←</button><button class="game-arrow" type="button" id="moveRight" aria-label="Geser kanan">→</button></div>
         <p class="game-hint">Geser jari atau mouse di arena, atau gunakan tombol panah.</p>
@@ -510,7 +665,42 @@ body{background:radial-gradient(ellipse at 50% -5%,#324d82 0%,#182d51 42%,#101f3
         <button type="button" class="memory-restart" id="memoryRestart">Acak ulang kartu</button>
         <p class="game-status" id="memoryStatus" aria-live="polite"></p>
       </div>
-      <div class="nw"><button class="nxt wait" id="memoryNext" data-n="s3" aria-disabled="true" style="--c:#7a5fd0;--c2:#d3c8f7">Temukan semua pasangan dulu 💙</button></div>
+      <div class="nw"><button class="nxt wait" id="memoryNext" data-n="sq" aria-disabled="true" style="--c:#7a5fd0;--c2:#d3c8f7">Temukan semua pasangan dulu 💙</button></div>
+    </div>
+  </section>
+
+
+  <section class="sec game-sec hidden" id="sq">
+    <div class="w">
+      <div class="question-lock" aria-hidden="true">🔒</div>
+      <h2 class="ttl">One last question, sayang...</h2>
+      <p class="sub">Siapa yang selalu memilihmu, setiap hari?</p>
+      <form id="giftQuestion" class="question-form">
+        <label for="giftAnswer" class="sr-only">Jawaban</label>
+        <input id="giftAnswer" placeholder="Tulis nama dia..." autocomplete="off" maxlength="80" required>
+        <button type="submit" class="game-action">Unlock 💙</button>
+      </form>
+      <p class="game-status" id="questionStatus" aria-live="polite">Hint: pengirim surat ini.</p>
+      <button class="nxt hidden" id="questionNext" data-n="sk" style="--c:#8cb9ff;--c2:#4e7fc9">Buka kado →</button>
+    </div>
+  </section>
+
+  <section class="sec gift-sec hidden" id="sk">
+    <div class="w">
+      <h2 class="ttl">A little gift for you</h2>
+      <div class="gift-ticket">
+        <div class="ticket-main">
+          <span class="ticket-date">4 Januari 2027</span>
+          <h3>Birthday Gift for Yoyow</h3>
+          <p>For Yohana Esterindah Simanjuntak</p>
+          <div class="ticket-gift">
+          <div class="gwrap"><button class="gift" id="gift" aria-label="Buka kado"><svg viewBox="0 0 90 90" aria-hidden="true"><rect x="12" y="36" width="66" height="44" rx="6" fill="#7fb0ff" stroke="#1d3a8a" stroke-width="3.5"/><rect x="7" y="25" width="76" height="18" rx="6" fill="#b7d7ff" stroke="#1d3a8a" stroke-width="3.5"/><rect x="38" y="25" width="14" height="55" fill="#ff9fbf" stroke="#1d3a8a" stroke-width="3.5"/><path d="M45 25C33 25 22 19 26 11C30 4 42 10 45 25Z" fill="#ff7aa2" stroke="#1d3a8a" stroke-width="3.5" stroke-linejoin="round"/><path d="M45 25C57 25 68 19 64 11C60 4 48 10 45 25Z" fill="#ff7aa2" stroke="#1d3a8a" stroke-width="3.5" stroke-linejoin="round"/></svg><span class="gl">Buka disini!</span></button>
+          <p class="gmsg hidden" id="gmsg">Kado sedang dalam perjalanan sayang, nanti yaa dibuka :)</p></div>
+          </div>
+        </div>
+        <div class="ticket-stub"><span>FROM ME, WITH LOVE</span><div class="ticket-stamp">💙</div><b>Hogan Sinurat</b><small>26th birthday</small></div>
+      </div>
+      <button class="nxt lk" id="giftNext" data-n="s3" style="--c:#8cb9ff;--c2:#4e7fc9">Lanjut ke wishes →</button>
     </div>
   </section>
 
@@ -625,11 +815,8 @@ body{background:radial-gradient(ellipse at 50% -5%,#324d82 0%,#182d51 42%,#101f3
   }
   $("envw").onclick=openLetter;
   function openBox(){
-    var ob=$("ob"),cw=$("calw");ob.classList.add("gone");cw.classList.add("gone");
-    setTimeout(function(){
-      cw.classList.add("hidden");var hl=$("hl");hl.classList.remove("hidden");void hl.offsetWidth;hl.classList.add("in");$("pw").classList.remove("hidden");
-      ob.classList.add("hidden");var la=$("la");la.classList.remove("hidden");void la.offsetWidth;la.classList.add("go");
-    },450);
+    var ob=$("ob");ob.classList.add("gone");
+    setTimeout(function(){ob.classList.add("hidden");var la=$("la");la.classList.remove("hidden");void la.offsetWidth;la.classList.add("go");$("n1").classList.remove("lk");},450);
   }
   (function(){ // January 2027 starts on a Friday; the 4th is circled
     var h="";"SMTWTFS".split("").forEach(function(d){h+="<b>"+d+"</b>";});
@@ -660,12 +847,12 @@ body{background:radial-gradient(ellipse at 50% -5%,#324d82 0%,#182d51 42%,#101f3
 
   $("gift").onclick=function(){
     var g=this;$("gmsg").classList.remove("hidden");g.classList.add("opened");
-    $("n1").classList.remove("lk");
-    setTimeout(function(){var n=$("n1"),r=n.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)n.scrollIntoView({behavior:"smooth",block:"center"});},2200);
+    $("giftNext").classList.remove("lk");
+    setTimeout(function(){var n=$("giftNext"),r=n.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)n.scrollIntoView({behavior:"smooth",block:"center"});},700);
     g.classList.remove("shk");void g.offsetWidth;g.classList.add("shk");
     setTimeout(function(){g.classList.remove("shk");},650);
   };
-  var chapters=["s1","s2","sg1","sg2","s3","s4"],chapterNames=["Birthday letter","Our memories","Catch the Matcha","Memory game","Birthday wishes","Birthday cake"],chapter=0,unlocked=0;
+  var chapters=["s0","s1","s2","sw","sg1","sg2","sq","sk","s3","s4"],chapterNames=["Welcome","Birthday letter","Our memories","Whisk the Matcha","Catch the Matcha","Memory game","Unlock gift","Birthday gift","Birthday wishes","Birthday cake"],chapter=0,unlocked=0;
   var dotsNav=$("journeyDots"),navButtons=[];
   chapters.forEach(function(id,i){
     var b=document.createElement("button");b.type="button";b.title=chapterNames[i];b.setAttribute("aria-label",chapterNames[i]);b.onclick=function(){if(i<=unlocked)showChapter(i);};dotsNav.appendChild(b);navButtons.push(b);
@@ -677,7 +864,8 @@ body{background:radial-gradient(ellipse at 50% -5%,#324d82 0%,#182d51 42%,#101f3
   }
   function showChapter(i){
     if(i<0||i>=chapters.length)return;
-    if(chapter===2&&i!==2)stopMatchaForNavigation();
+    if(chapters[chapter]==="sg1"&&chapters[i]!=="sg1")stopMatchaForNavigation();
+    if(chapters[chapter]==="sw"&&chapters[i]!=="sw")stopWhiskForNavigation();
     chapter=i;unlocked=Math.max(unlocked,i);
     chapters.forEach(function(id,n){var el=$(id);el.classList.toggle("hidden",n!==i);el.classList.remove("chapter-appear");if(n===i){void el.offsetWidth;el.classList.add("chapter-appear");}});
     paintNav();window.scrollTo({top:0,behavior:"instant"});
@@ -721,6 +909,37 @@ body{background:radial-gradient(ellipse at 50% -5%,#324d82 0%,#182d51 42%,#101f3
   });
 
 
+
+  var whiskCount=0,whiskRunning=false,whiskWon=false,whiskTimer=0,whiskDeadline=0;
+  function whiskPaint(seconds){
+    var pct=Math.min(100,whiskCount*5);
+    $("whiskFill").style.width=pct+"%";$("whiskProgress").setAttribute("aria-valuenow",pct);
+    $("whiskStatus").textContent=pct+"% berbusa · "+Math.max(0,seconds)+" detik";
+  }
+  function finishWhisk(won){
+    clearInterval(whiskTimer);whiskRunning=false;$("whiskStart").classList.remove("hidden");
+    if(won){whiskWon=true;$("whiskStatus").textContent="100% berbusa! Perfect matcha, sayang 💙";$("whiskStart").textContent="Main lagi";unlockNext("whiskNext","Lanjut ke Catch the Matcha →");}
+    else{$("whiskStatus").textContent="Waktunya habis, coba lagi ya sayang.";$("whiskStart").textContent="Coba lagi";}
+  }
+  function stopWhiskForNavigation(){if(whiskRunning){clearInterval(whiskTimer);whiskRunning=false;$("whiskStart").classList.remove("hidden");$("whiskStart").textContent="Mulai lagi";$("whiskStatus").textContent="Siap mengaduk lagi?";}}
+  function startWhisk(){
+    clearInterval(whiskTimer);whiskRunning=true;whiskCount=0;whiskDeadline=Date.now()+10000;whiskPaint(10);$("whiskStart").classList.add("hidden");
+    whiskTimer=setInterval(function(){var seconds=Math.max(0,Math.ceil((whiskDeadline-Date.now())/1000));whiskPaint(seconds);if(seconds===0)finishWhisk(false);},100);
+  }
+  function tapWhisk(){
+    if(whiskWon&&!whiskRunning)return;if(!whiskRunning)startWhisk();
+    whiskCount++;var b=$("whiskBowl");b.classList.remove("stir");void b.offsetWidth;b.classList.add("stir");whiskPaint(Math.max(0,Math.ceil((whiskDeadline-Date.now())/1000)));
+    if(whiskCount>=20)finishWhisk(true);
+  }
+  $("whiskStart").onclick=startWhisk;$("whiskBowl").onclick=tapWhisk;
+  document.addEventListener("keydown",function(e){if(chapters[chapter]==="sw"&&e.code==="Space"&&!e.repeat&&e.target.tagName!=="INPUT"&&e.target.tagName!=="BUTTON"){e.preventDefault();tapWhisk();}});
+  $("giftQuestion").addEventListener("submit",function(e){
+    e.preventDefault();var answer=$("giftAnswer").value.toLowerCase().trim().replace(/[^a-z ]/g,"").replace(/\s+/g," ");
+    if(["hogan","hogan sinurat","hogan da costa sinurat","hogan da costa"].indexOf(answer)!==-1){
+      $("questionStatus").textContent="Hehe, betul! Aku, sayang 💙";$("questionNext").classList.remove("hidden");$("giftAnswer").disabled=true;this.querySelector("button").disabled=true;
+    }else{$("questionStatus").textContent="Hmm, belum tepat. Ingat siapa yang buat website ini :)";}
+  });
+
   // Catch the Matcha: pointer/keyboard-controlled basket, timed rounds, replay or retry.
   var mf=$("matchaField"),basket=$("catcher"),matchaScore=0,matchaPlaying=false,matchaWon=false,
       matchaRaf=0,matchaItems=[],matchaX=.5,matchaStartAt=0,matchaLast=0,matchaSpawn=0,matchaKeys={left:false,right:false};
@@ -736,7 +955,7 @@ body{background:radial-gradient(ellipse at 50% -5%,#324d82 0%,#182d51 42%,#101f3
     button.addEventListener("click",function(){if(matchaPlaying)updateBasket(matchaX+(key==="left"?-.08:.08));});
   }
   holdArrow($("moveLeft"),"left");holdArrow($("moveRight"),"right");
-  document.addEventListener("keydown",function(e){if(!matchaPlaying||chapter!==2)return;if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();matchaKeys[e.key==="ArrowLeft"?"left":"right"]=true;}});
+  document.addEventListener("keydown",function(e){if(!matchaPlaying||chapters[chapter]!=="sg1")return;if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();matchaKeys[e.key==="ArrowLeft"?"left":"right"]=true;}});
   document.addEventListener("keyup",function(e){if(e.key==="ArrowLeft"||e.key==="ArrowRight")matchaKeys[e.key==="ArrowLeft"?"left":"right"]=false;});
   function clearMatcha(){
     cancelAnimationFrame(matchaRaf);matchaPlaying=false;matchaKeys={left:false,right:false};
@@ -745,39 +964,39 @@ body{background:radial-gradient(ellipse at 50% -5%,#324d82 0%,#182d51 42%,#101f3
   function unlockNext(id,label){var b=$(id);b.classList.remove("wait");b.removeAttribute("aria-disabled");b.textContent=label;}
   function finishMatcha(won){
     clearMatcha();$("matchaOverlay").classList.remove("hidden");
-    if(won){matchaWon=true;$("matchaTitle").textContent="Yeay, kamu berhasil! 💚";$("matchaSubtitle").textContent="12 matcha berhasil ditangkap!";$("matchaStart").textContent="Main lagi";
+    if(won){matchaWon=true;$("matchaTitle").textContent="Yeay, kamu berhasil! 💚";$("matchaSubtitle").textContent="26 kejutan berhasil ditangkap!";$("matchaStart").textContent="Main lagi";
       $("matchaStatus").textContent="Hebat banget, sayang!";unlockNext("matchaNext","Lanjut ke kejutan berikutnya →");}
     else{$("matchaTitle").textContent="Waktunya habis!";$("matchaSubtitle").textContent="Kamu dapat "+matchaScore+" matcha. Coba lagi ya!";$("matchaStart").textContent="Coba lagi";$("matchaStatus").textContent="Gak apa-apa, sayang. Kamu bisa coba lagi.";}
   }
   function stopMatchaForNavigation(){if(!matchaPlaying)return;clearMatcha();$("matchaOverlay").classList.remove("hidden");$("matchaTitle").textContent="Siap main lagi?";$("matchaSubtitle").textContent="Mulai putaran baru kapan saja.";$("matchaStart").textContent="Mulai lagi";}
   function spawnMatcha(){
     var r=mf.getBoundingClientRect(),good=Math.random()>.19,item=document.createElement("span"),x=.08+Math.random()*.84;
-    item.className="falling";item.textContent=good?"🍵":"☕";item.setAttribute("aria-hidden","true");mf.appendChild(item);
+    item.className="falling";item.textContent=good?(Math.random()<.5?"💙":"🍵"):"🫘";item.setAttribute("aria-hidden","true");mf.appendChild(item);
     matchaItems.push({el:item,x:x,y:-33,good:good,speed:110+Math.random()*55});item.style.transform="translate("+(x*r.width-15)+"px,-33px)";
   }
   function matchaTick(now){
     if(!matchaPlaying)return;
     var dt=Math.min(.055,(now-matchaLast)/1000);matchaLast=now;
-    var elapsed=(now-matchaStartAt)/1000,left=Math.max(0,Math.ceil(25-elapsed));$("matchaTime").textContent=left+"s";
+    var elapsed=(now-matchaStartAt)/1000,left=Math.max(0,Math.ceil(45-elapsed));$("matchaTime").textContent=left+"s";
     if(left<=0){finishMatcha(false);return;}
     if(matchaKeys.left!==matchaKeys.right)updateBasket(matchaX+(matchaKeys.left?-1:1)*dt*.9);
-    if(now-matchaSpawn>=520){matchaSpawn=now;spawnMatcha();}
+    if(now-matchaSpawn>=470){matchaSpawn=now;spawnMatcha();}
     var r=mf.getBoundingClientRect(),hitY=r.height-58;
     for(var i=matchaItems.length-1;i>=0;i--){
       var item=matchaItems[i];item.y+=item.speed*dt;item.el.style.transform="translate("+(item.x*r.width-15)+"px,"+item.y+"px)";
       if(item.y>=hitY&&item.y<=r.height-10&&Math.abs((item.x-matchaX)*r.width)<35){
-        matchaScore=Math.max(0,matchaScore+(item.good?1:-1));$("matchaScore").textContent=matchaScore+" / 12";
+        matchaScore=Math.max(0,matchaScore+(item.good?1:-1));$("matchaScore").textContent=matchaScore+" / 26";
         $("matchaStatus").textContent=item.good?"Matcha untuk Yoyow! 🍵":"Ups, kopi! -1";
         item.el.remove();matchaItems.splice(i,1);
-        if(matchaScore>=12){finishMatcha(true);return;}
+        if(matchaScore>=26){finishMatcha(true);return;}
       }else if(item.y>r.height){item.el.remove();matchaItems.splice(i,1);}
     }
     matchaRaf=requestAnimationFrame(matchaTick);
   }
   $("matchaStart").onclick=function(){
-    clearMatcha();matchaScore=0;updateBasket(.5);$("matchaScore").textContent="0 / 12";$("matchaTime").textContent="25s";
+    clearMatcha();matchaScore=0;updateBasket(.5);$("matchaScore").textContent="0 / 26";$("matchaTime").textContent="45s";
     $("matchaStatus").textContent="Semangat, sayang!";$("matchaOverlay").classList.add("hidden");matchaPlaying=true;
-    matchaStartAt=performance.now();matchaLast=matchaStartAt;matchaSpawn=matchaStartAt-520;matchaRaf=requestAnimationFrame(matchaTick);
+    matchaStartAt=performance.now();matchaLast=matchaStartAt;matchaSpawn=matchaStartAt-470;matchaRaf=requestAnimationFrame(matchaTick);
   };
   // Memory game: shuffled six pairs, no timer and accessible button labels.
   var memorySymbols=["💙","🍵","🎂","🎁","🌷","✨"],memoryFlipped=[],memoryPairs=0,memoryMoves=0,memoryBusy=false,memoryRound=0,memoryWon=false;
@@ -799,7 +1018,7 @@ body{background:radial-gradient(ellipse at 50% -5%,#324d82 0%,#182d51 42%,#101f3
         if(a.symbol===c.symbol){
           [a,c].forEach(function(card){card.b.classList.remove("flipped");card.b.classList.add("matched");card.b.disabled=true;});
           memoryPairs++;$("memoryScore").textContent=memoryPairs+" / 6";memoryFlipped=[];memoryBusy=false;
-          if(memoryPairs===6){memoryWon=true;$("memoryStatus").textContent="Semua pasangannya ketemu! Kamu hebat! 💙";unlockNext("memoryNext","Lanjut, ada 9 wishes untukmu →");}
+          if(memoryPairs===6){memoryWon=true;$("memoryStatus").textContent="Semua pasangannya ketemu! Kamu hebat! 💙";unlockNext("memoryNext","Lanjut, buka kejutanmu →");}
           else $("memoryStatus").textContent="Cocok! Tinggal "+(6-memoryPairs)+" pasangan.";
         }else{
           $("memoryStatus").textContent="Belum cocok. Coba lagi ya :)";
